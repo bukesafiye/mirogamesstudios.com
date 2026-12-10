@@ -1,0 +1,2 @@
+{%- assign r = include.r -%}
+<li><a href="{{ r.url | relative_url }}"><b class="tr">{{ r.title }}</b><b class="en">{{ r.title_en | default: r.title }}</b>{% if include.alt %}<span>{{ include.alt }}</span>{% else %}<span class="tr">{{ r.description }}</span><span class="en">{{ r.description_en | default: r.description }}</span>{% endif %}</a></li>

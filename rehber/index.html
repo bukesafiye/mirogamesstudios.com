@@ -1,14 +1,14 @@
 ---
 layout: "default"
-title: "Oyun rehberleri"
-description: "MiroGames oyunları için başlangıç rehberleri, strateji yazıları ve ipuçları."
+title: "Oyun rehberleri / Game guides"
+description: "MiroGames oyunları için başlangıç rehberleri, strateji yazıları ve ipuçları. — Beginner guides, strategy articles and tips for MiroGames games."
 permalink: "/rehber/"
 back: "/"
 back_tr: "Ana sayfa"
 back_en: "Home"
 ---
-<h1>Oyun rehberleri</h1>
-<p class="lead">Oyunlarımızı geliştirirken öğrendiklerimizi ve oyuncuların en çok sorduğu soruların cevaplarını burada topluyoruz. Rehberler şimdilik Türkçe.</p>
+<h1><span class="tr">Oyun rehberleri</span><span class="en">Game guides</span></h1>
+<p class="lead"><span class="tr">Oyunlarımızı geliştirirken öğrendiklerimizi ve oyuncuların en çok sorduğu soruların cevaplarını burada topluyoruz. Her rehber, oyunun kendi kurallarına ve sayılarına dayanıyor.</span><span class="en">What we learned making our games and answers to the questions players ask most. Every guide is based on the game's own rules and numbers.</span></p>
 {%- assign tum = site.pages | sort: "title" %}
 {%- for g in site.data.games %}
 {%- assign say = 0 %}
@@ -16,12 +16,12 @@ back_en: "Home"
 {%- for r in tum %}
 {%- if r.url contains '/rehber/' and r.url != '/rehber/' and r.theme == g.slug %}
 {%- assign say = say | plus: 1 %}
-<li><a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b><span>{{ r.description }}</span></a></li>
+{% include rehber-li.html r=r %}
 {%- endif %}
 {%- endfor %}
 {%- endcapture %}
 {%- if say > 0 %}
-<h2>{{ g.name.tr }}</h2>
+<h2><span class="tr">{{ g.name.tr }}</span><span class="en">{{ g.name.en }}</span></h2>
 <ul class="rehber-liste">{{ liste }}
 </ul>
 {%- endif %}

@@ -50,7 +50,7 @@ Hesap yalnızca Mahalle Patronu'nda var: **Ayarlar → Hesabı sil** ile hesabı
 
 ## Rehberler İngilizce de var mı?
 
-[Rehberler](/rehber/) şimdilik yalnızca Türkçe. Her rehber, oyunun kendi kurallarına ve sayılarına dayanarak yazılıyor; yeni oyunlar ve güncellemelerle birlikte genişliyor.
+Evet. [Rehberler](/rehber/) Türkçe ve İngilizce; sitenin dilini TR / EN düğmesiyle değiştirdiğinde rehberler de değişir. Her rehber, oyunun kendi kurallarına ve sayılarına dayanarak yazılıyor; yeni oyunlar ve güncellemelerle birlikte genişliyor.
 
 ## Geliştiriciyim, uygulamamı test ettirmek istiyorum
 
@@ -105,7 +105,7 @@ Only Neighboss has accounts: **Settings → Delete account** deletes your accoun
 
 ## Are the guides available in English?
 
-The [Guides](/rehber/) are in Turkish for now. Each guide is based on the game's own rules and numbers, and the section grows with new games and updates.
+Yes. The [Guides](/rehber/) are in English and Turkish; switching the site language with the TR / EN button switches the guides too. Each guide is based on the game's own rules and numbers, and the section grows with new games and updates.
 
 ## I'm a developer and want my app tested
 

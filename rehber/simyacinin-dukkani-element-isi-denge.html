@@ -2,11 +2,14 @@
 layout: "default"
 title: "Element, ısı ve denge: kazanda iksir tutturmanın mantığı"
 description: "Malzemelerin üç özelliğini, kazan ateşini ve karıştırmayı birlikte okuyarak her denemede doğru iksiri çıkarmanın yolu."
+title_en: "Element, heat and stability: the logic of nailing a potion in the cauldron"
+description_en: "How to get the right potion on every attempt by reading the three properties of your ingredients, the cauldron flame and the stirring together."
 theme: "alchemyshop"
 back: "/rehber/"
 back_tr: "Rehberler"
 back_en: "Guides"
 ---
+<div class="tr">
 <p class="rehber-tarih">2026-12-10</p>
 <h1>Element, ısı ve denge: kazanda iksir tutturmanın mantığı</h1>
 <p class="lead">Malzemelerin üç özelliğini, kazan ateşini ve karıştırmayı birlikte okuyarak her denemede doğru iksiri çıkarmanın yolu.</p>
@@ -34,4 +37,34 @@ back_en: "Guides"
 </ul>
 
 <p class="rehber-indir">Simyacının Dükkânı'nı <a href="/Store/alchemyshop/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.simyacininDukkani">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-10</p>
+<h1>Element, heat and stability: the logic of nailing a potion in the cauldron</h1>
+<p class="lead">How to get the right potion on every attempt by reading the three properties of your ingredients, the cauldron flame and the stirring together.</p>
+<p>In Alchemist's Shop, recipes are not a fixed list of ingredients. The cauldron adds up everything you put in and looks at what kind of mixture comes out. You can make the same potion in more than one way, but if you set the flame wrong, even a recipe you know may not work. In this guide we explain step by step how the cauldron works out a mixture.</p>
+<h2>Every ingredient has three properties</h2>
+<p>Every ingredient carries an element (Fire, Water, Earth, Air or Spirit), plus a heat value and a stability value. For example, Red Flower is a Fire element; it raises heat by one and leaves stability alone. Ash is also Fire, but it raises heat by two and lowers stability by one. Blue Flower is Water; it lowers heat by one and raises stability by one. Crystal is Air and raises stability by two at once. Golden Root is Earth; it raises both heat and stability.</p>
+<p>You can put at most four units of ingredients in the cauldron. The line under the cauldron shows the current totals: how many units of each element, the total heat and the total stability. Checking this line before you start an attempt is the habit that saves you the most time.</p>
+<h2>The dominant element rule</h2>
+<p>Every recipe has a main element, and that element must clearly outnumber every other element in the mix. A tie isn't enough: if you put in two Red Flowers and two Green Leaves, Fire and Earth are tied and no recipe works. Some recipes allow a single second element next to the main one; in the grimoire this reads like "a little Earth". In recipes that say "no other element", there must be only one element in the cauldron. Adding even one unit of a third element ruins the mix.</p>
+<h2>The cauldron flame shifts the heat</h2>
+<p>The flame setting on the crafting screen has five levels: Icy, Cool, Even, Hot and Blazing. In that order, they add minus two, minus one, zero, plus one and plus two to the heat of the mix. When you pick a known recipe, the flame resets to Even; when you experiment, you change the setting yourself.</p>
+<p>Let's see the flame's effect with an example. Two Red Flowers and one Forest Mushroom on an Even flame give plus two heat and make a Healing Potion. Brew the same mix on a Blazing flame and the heat rises to four, overshoots Healing's range, and the potion fails. The reverse works too: put in just two Red Flowers and turn the flame to Blazing, and the mix becomes pure Fire with four heat. That is exactly the profile the Fire Ward Potion wants. So the flame is the cheapest way to reach different potions with the few ingredients you have.</p>
+<h2>Stirring moves the stability</h2>
+<p>When you press BREW, a small stirring minigame opens. A marker slides back and forth along a bar and you tap three times. The green zone in the middle gives two points, the yellow zone around it gives one point; the marker speeds up a little each round. A total of five or six points counts as Perfect: the cauldron gives one extra potion, you earn three fame and the mix's stability goes up by one. Between two and four points is Good and brings one fame. Zero or one point lowers stability by one. If you choose Skip, nothing changes.</p>
+<p>The known ingredient lists in the grimoire are designed to withstand this plus or minus one, so on known recipes the stirring result won't ruin the potion. In your own experiments, though, be careful if you're working with a borderline stability: a bad stir can push the mix out of range.</p>
+<h2>Reading the grimoire's language</h2>
+<p>For a recipe you don't know yet, the grimoire describes it in words. On the heat side, "ice-cold" means minus four or below, "cool" minus two or below, and "not warm" zero or below. "Warm" means at least plus one, "hot" at least plus three, and "scorching" at least plus four. On the stability side, "steady" needs at least one and "very steady" at least three; "unsteady" means at most one and "volatile" at most minus two. If it says "must contain ...", that ingredient has to be in the cauldron. Keep these meanings in mind and you'll find a recipe in two or three attempts.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>The cauldron adds up the element, heat and stability values of the ingredients; it holds at most four units.</li>
+<li>The main element must clearly outnumber the others; a tie or one extra element ruins the mix.</li>
+<li>The flame setting shifts heat from minus two to plus two; it's the cheapest way to try different potions with the same ingredients.</li>
+<li>A perfect stir earns an extra potion and stability, a very bad stir lowers stability.</li>
+<li>Grimoire words like "cool", "scorching" and "steady" correspond to specific number ranges.</li>
+</ul>
+
+<p class="rehber-indir">You can download Alchemist's Shop from <a href="/Store/alchemyshop/">the game page</a> or <a href="https://play.google.com/store/apps/details?id=com.mirogames.simyacininDukkani">Google Play</a>.</p>
+</div>
 {% include rehber-diger.html %}

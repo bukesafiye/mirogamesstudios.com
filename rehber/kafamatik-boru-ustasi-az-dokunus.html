@@ -2,11 +2,14 @@
 layout: "default"
 title: "Boru Ustası: suyu en az dokunuşla akıtmanın yolları"
 description: "Kenarlardan başlayıp boru parçalarını doğru okuyarak bulmacayı çözmenin ve üç yıldız sınırının altında kalmanın teknikleri."
+title_en: "Pipe Master: how to get the water flowing in the fewest taps"
+description_en: "Techniques for solving the puzzle by starting from the edges and reading the pipe pieces correctly, and for staying under the three-star limit."
 theme: "kafamatik"
 back: "/rehber/"
 back_tr: "Rehberler"
 back_en: "Guides"
 ---
+<div class="tr">
 <p class="rehber-tarih">2026-12-10</p>
 <h1>Boru Ustası: suyu en az dokunuşla akıtmanın yolları</h1>
 <p class="lead">Kenarlardan başlayıp boru parçalarını doğru okuyarak bulmacayı çözmenin ve üç yıldız sınırının altında kalmanın teknikleri.</p>
@@ -40,4 +43,40 @@ back_en: "Guides"
 </ul>
 
 <p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-10</p>
+<h1>Pipe Master: how to get the water flowing in the fewest taps</h1>
+<p class="lead">Techniques for solving the puzzle by starting from the edges and reading the pipe pieces correctly, and for staying under the three-star limit.</p>
+<p>In Kafamatik's Pipe Master, a square plumbing network lands in front of you all jumbled up. Every time you tap a pipe, it turns 90 degrees clockwise. The goal is to get the water from the source to every pipe, with no pipe end left open. Levels start on a 4×4 board and grow to 8×8 in the Expert levels. Finishing the puzzle is one thing; finishing it in few taps is another, and this guide focuses on both.</p>
+<h2>How are stars calculated?</h2>
+<p>At the top you see three counters: "Taps" shows how many times you've tapped so far, "Best" shows how many taps the shortest solution of the puzzle takes, and "Water" shows how many pipes the water has reached. Two limits are written under the task text. If you finish within two taps of the minimum, you get three stars. The two-star limit is a bit more generous: half of the minimum (but at least three) is added to it. For example, in a level whose minimum is 20 taps, you get three stars up to 22 taps and two stars up to 30. In other words, for three stars you can barely afford a single wasted tap.</p>
+<h2>Know your pieces: how many directions do they have?</h2>
+<p>There are four kinds of pipe on the board: the single-opening end pipe, the straight pipe, the corner and the three-way T pipe. The source is a pipe too, and it also turns; don't assume it's fixed. The difference between the pieces shows in how many positions they have. A straight pipe has only two distinct positions, so it reaches the right one in at most one tap. The other pieces have four positions. Because pipes always turn clockwise, turning a piece a quarter turn to the left takes three taps. Before you tap, picture the piece's final position in your head and count how many taps it needs; that's the secret to using few taps.</p>
+<h2>Start from the edges and corners</h2>
+<p>No pipe can point off the board; an opening that faces outward leaks water. This rule sharply cuts down the options on the edge squares:</p>
+<ul>
+<li>A corner pipe in a corner of the board has only one correct position: both openings face into the board.</li>
+<li>A T pipe on an edge rests its flat side against the wall; again, only one position is left.</li>
+<li>A straight pipe on an edge can only run along the edge. A straight pipe or a T pipe never sits in a corner.</li>
+</ul>
+<p>Once these squares are placed, move on to their neighbours. An opening on a placed pipe that faces a neighbour tells you that neighbour must be open on that side; an edge that doesn't face it tells you the neighbour must be closed there. The solution works its way in from the edge, square by square.</p>
+<h2>Don't build loops or closed groups</h2>
+<p>Every puzzle has exactly one correct solution, and in it the pipes never form a loop anywhere; the number of openings on the board is exactly enough to build a tree. So if you notice you've built a closed loop of pipes, there will definitely be an open end somewhere else. Likewise, if two end pipes face each other, they close off between themselves and can't reach the rest of the water. A group of pipes that's sealed on every side but doesn't include the whole board is always wrong.</p>
+<p>The flowing water helps you too. It fills every pipe it can reach from the source; when it reaches an open end, you see a drop of water there. The spot with the drop is right next to where your next tap should go.</p>
+<h2>Avoid trial and error</h2>
+<p>Most wasted taps come from spinning a pipe round and round in the hope that it "might fit". Turning a four-position piece a full circle costs four taps and puts you right back where you started. If you're not sure about a square, leave it and solve its certain neighbours first. As the neighbours fall into place, the direction of the uncertain square reveals itself. Also remember that Pipe Master has no undo button; every tap is added to the counter.</p>
+<h2>The cost of a hint</h2>
+<p>A hint turns a wrongly placed pipe into the right position and locks it; a locked pipe no longer turns. It first picks one of the pipes the water already touches, or if there isn't one, the wrong pipe closest to the source. You get at least three free hints in every level; after that, hints cost stars. But if you use one hint you can get at most two stars, and if you use two or more you can get at most one. If you're chasing three stars, treat hints as a last resort.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>Decide the target position before you tap and count the taps it needs; pipes always turn clockwise.</li>
+<li>Start from the corner and edge squares; most of them have only one correct position.</li>
+<li>The source turns too, so check it as well.</li>
+<li>Don't build loops or groups that close in on themselves; the solution is a tree.</li>
+<li>Where you see a drop of water, that's the pipe you need to fix.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
 {% include rehber-diger.html %}

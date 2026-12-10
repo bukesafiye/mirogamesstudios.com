@@ -4,13 +4,13 @@
 {%- for r in tum %}
 {%- if r.url contains '/rehber/' and r.url != '/rehber/' and r.url != page.url and r.theme == page.theme %}
 {%- assign say = say | plus: 1 %}
-<li><a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b><span>{{ r.description }}</span></a></li>
+{% include rehber-li.html r=r %}
 {%- endif %}
 {%- endfor %}
 {%- endcapture %}
 {%- if say > 0 %}
-<h2>Bu oyunun diğer rehberleri</h2>
+<h2><span class="tr">Bu oyunun diğer rehberleri</span><span class="en">More guides for this game</span></h2>
 <ul class="rehber-liste">{{ liste }}
 </ul>
 {%- endif %}
-<p><a href="{{ '/rehber/' | relative_url }}">Tüm oyunların rehberleri →</a></p>
+<p><a href="{{ '/rehber/' | relative_url }}"><span class="tr">Tüm oyunların rehberleri →</span><span class="en">Guides for all games →</span></a></p>

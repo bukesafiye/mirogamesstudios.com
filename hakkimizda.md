@@ -47,7 +47,7 @@ Nine of our games are out on Google Play so far, and every one of them plays in 
 - **Players first.** Most of our games have no ads, no accounts and don't need the internet; your progress stays on your device. Our online game Neighboss uses a guest account and explains exactly what it stores and why on its [privacy page](/Store/mahallepatronu/privacy.html).
 - **Open testing.** Every game goes through closed testing before release, and testers' feedback goes straight into the game. We share this process with other developers too: [Tester Club](/testerkulubu/) is a free community of developers who test each other's apps, and our [closed testing guide](/kapali-test-rehberi/) walks through Google Play's testing rules step by step.
 - **Frequent updates.** We keep improving our games after release; bug reports and suggestions often turn into an update soon after.
-- **Guides.** As the team that makes these games, we know their rules best. In the [Guides](/rehber/) section (in Turkish) we explain each game's mechanics with real numbers, based on the game's own rules.
+- **Guides.** As the team that makes these games, we know their rules best. In the [Guides](/rehber/) section we explain each game's mechanics with real numbers, based on the game's own rules.
 
 ## Our games
 

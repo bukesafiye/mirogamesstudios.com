@@ -2,11 +2,14 @@
 layout: "default"
 title: "Köprüler bulmacası: kurallar ve adım adım çözüm teknikleri"
 description: "Adalardaki sayıları okuyup kesin köprüleri bulmanın, ağı kopmadan birleştirmenin ve tahmin etmeden ilerlemenin yolları."
+title_en: "The Bridges puzzle: rules and step-by-step solving techniques"
+description_en: "How to read the numbers on the islands to find the certain bridges, join everything into one network without breaking it, and make progress without guessing."
 theme: "kafamatik"
 back: "/rehber/"
 back_tr: "Rehberler"
 back_en: "Guides"
 ---
+<div class="tr">
 <p class="rehber-tarih">2026-12-10</p>
 <h1>Köprüler bulmacası: kurallar ve adım adım çözüm teknikleri</h1>
 <p class="lead">Adalardaki sayıları okuyup kesin köprüleri bulmanın, ağı kopmadan birleştirmenin ve tahmin etmeden ilerlemenin yolları.</p>
@@ -41,4 +44,41 @@ back_en: "Guides"
 </ul>
 
 <p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-10</p>
+<h1>The Bridges puzzle: rules and step-by-step solving techniques</h1>
+<p class="lead">How to read the numbers on the islands to find the certain bridges, join everything into one network without breaking it, and make progress without guessing.</p>
+<p>In Kafamatik's Bridges, you're given a square sea map with a number written on each island. Your task is to connect each island with as many bridges as its number, and in the end join all the islands into a single network. The first levels start on a 6×6 map with a few islands, and in the Expert levels the map grows to 10×10. In this guide we pin down the rules and then walk through, step by step, the lines of thinking that let you make progress without resorting to guesswork.</p>
+<h2>What exactly do the rules say?</h2>
+<p>An island's neighbour is the first island it sees in the same row or column with no other island in between. Bridges can only be built between neighbours, in straight lines; there are no diagonal bridges. There can be at most two bridges between two islands. Bridges can't cross each other: if you try to build one that would cross another, the game won't allow it and shows you the bridge in the way. The last rule is the one people forget most: even if every number is met, the puzzle isn't finished while the islands are split into separate groups. In that case the game warns you: "Every number is met, but the islands are not one network."</p>
+<p>To check your progress, look at the two counters at the top. The "Islands" counter shows how many islands have their number complete, and the "Bridges" counter shows how many bridges you've built and how many are needed in total. The number of bridges needed is half the sum of the numbers on the islands, because every bridge counts for two islands at once.</p>
+<h2>Bridges that are certain at first glance</h2>
+<p>Every map has bridges you can build without thinking twice. To find them, compare each island's number with its number of neighbours:</p>
+<ul>
+<li><b>If the number is twice the number of neighbours,</b> a double bridge goes to every neighbour. A 4 with two neighbours, a 6 with three and an 8 with four all work this way. The guide the game shows on first launch demonstrates exactly this case.</li>
+<li><b>If the number is one less than twice that,</b> at least one bridge goes to every neighbour. For example, you can build one bridge to each of the two neighbours of a 3 that has two neighbours; where the third bridge goes becomes clear later.</li>
+<li><b>An island with only one neighbour</b> sends all of its bridges to that neighbour.</li>
+<li>A bridge line can hold at most as many bridges as the smaller number of the two islands. If the island next to it is a 1, you can't build a double bridge there.</li>
+</ul>
+<h2>Turn the network rule into a solving tool</h2>
+<p>The one-network rule isn't just a restriction; it's also a powerful clue. If two islands marked 1 are connected to each other, both are full and cut off from the rest of the map; so if there are other islands on the map, don't connect two 1s to each other. By the same logic, you can't build a double bridge between two islands marked 2. More generally: any move that creates a completed group that doesn't include the whole map is wrong.</p>
+<p>Think about the reverse as well. If some islands can't be reached by any route without a particular bridge line, that line needs at least one bridge. That's why groups of islands in a corner of the map connected by a single passage are often the first certain piece of the solution.</p>
+<h2>Think about crossings early</h2>
+<p>Since bridges can't cross, a long horizontal bridge blocks every vertical bridge that would want to pass beneath it. If one of an island's neighbours would be cut off by such a bridge, that neighbour effectively doesn't count, and the island's options shrink. Sometimes thinking "if I build this bridge, that island can't complete its number" settles which bridge can't be built. That in turn sets the number comparisons above running again, and the solution moves forward in a chain.</p>
+<h2>Tapping, dragging and undo</h2>
+<p>Tap an island and then its neighbour, and a bridge is built between them. Dragging from an island to its neighbour does the same thing. Each time you tap an existing bridge, or the water between two islands, the count changes in the order 1, 2, 0. After a wrong move, the Undo button cancels the last change. Mistakes cost you nothing in stars: every map you finish without a hint earns three stars. So don't hesitate to try a bridge you're not sure about, but remember to undo when you hit a dead end.</p>
+<h2>When should you use a hint?</h2>
+<p>A hint tells you, by row and column number, how many bridges there should be between two islands and builds them for you. If you've built a bridge wrongly, it fixes it, and it also removes bridges that cross the correct one. You get at least three free hints in every level; after that, hints cost stars. Just know this: if you use one hint, you can get at most two stars from that level, and if you use two or more, at most one. Use up the certain-bridge steps above first, and save hints for where you're truly stuck.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>Compare each island's number with its number of neighbours; build the double and certain bridges first.</li>
+<li>Don't close two 1s, or two 2s with a double bridge, onto each other; the network breaks.</li>
+<li>The line leading to a region with a single passage has at least one bridge.</li>
+<li>Account for the lines cut by long bridges and narrow down your options.</li>
+<li>Mistakes don't cost stars, hints do; feel free to use undo.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
 {% include rehber-diger.html %}
