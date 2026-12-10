@@ -21,6 +21,7 @@ Bugüne kadar dokuz oyunumuz Google Play'de yayınlandı; hepsi Türkçe ve İng
 - **Önce oyuncu.** Oyunlarımızın çoğunda reklam, hesap ya da internet zorunluluğu yok; ilerlemen yalnızca cihazında tutulur. Çevrimiçi olan Mahalle Patronu ise misafir hesapla çalışır ve neyi neden sakladığını [gizlilik sayfasında](/Store/mahallepatronu/privacy.html) tek tek anlatır.
 - **Açık test.** Her oyun, yayına çıkmadan önce kapalı testten geçer. Test eden oyuncuların yorumları doğrudan oyuna yansır. Bu süreci başka geliştiricilerle de paylaşıyoruz: [Tester Kulübü](/testerkulubu/) birbirinin uygulamasını test eden geliştiricilerden oluşan ücretsiz bir topluluk; [kapalı test rehberimiz](/kapali-test-rehberi/) de Google Play'in test kurallarını adım adım anlatıyor.
 - **Sık güncelleme.** Oyunlarımızı yayından sonra da geliştirmeye devam ediyoruz; hata bildirimleri ve öneriler çoğu zaman kısa sürede bir güncellemeye dönüşür.
+- **Geliştirici günlüğü.** [Günlükte](/blog/) oyunları yaparken verdiğimiz kararları ve öğrendiklerimizi anlatıyoruz.
 - **Rehberler.** Oyunlarımızı yapan ekip olarak her oyunun kurallarını en iyi biz biliyoruz. [Rehberler](/rehber/) bölümünde oyunların mekaniklerini, sayılarıyla birlikte ve oyunun kendi kurallarına dayanarak anlatıyoruz.
 
 ## Oyunlarımız
@@ -47,6 +48,7 @@ Nine of our games are out on Google Play so far, and every one of them plays in 
 - **Players first.** Most of our games have no ads, no accounts and don't need the internet; your progress stays on your device. Our online game Neighboss uses a guest account and explains exactly what it stores and why on its [privacy page](/Store/mahallepatronu/privacy.html).
 - **Open testing.** Every game goes through closed testing before release, and testers' feedback goes straight into the game. We share this process with other developers too: [Tester Club](/testerkulubu/) is a free community of developers who test each other's apps, and our [closed testing guide](/kapali-test-rehberi/) walks through Google Play's testing rules step by step.
 - **Frequent updates.** We keep improving our games after release; bug reports and suggestions often turn into an update soon after.
+- **Dev diary.** In the [diary](/blog/) we write about the decisions we made while building our games and what we learned.
 - **Guides.** As the team that makes these games, we know their rules best. In the [Guides](/rehber/) section we explain each game's mechanics with real numbers, based on the game's own rules.
 
 ## Our games

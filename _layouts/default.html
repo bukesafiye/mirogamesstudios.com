@@ -14,7 +14,8 @@
   {% assign og = page.og_image | default: game.icon %}{% if og %}<meta property="og:image" content="{{ og | absolute_url }}">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if page.tarih %}article{% else %}website{% endif %}">
+  {%- include makale-ld.html %}
   <meta property="og:site_name" content="MiroGames">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
@@ -91,6 +92,7 @@
         <a class="nav-link" href="{{ '/#apps' | relative_url }}"><span class="tr">Uygulamalar</span><span class="en">Apps</span></a>
         {%- endif %}
         <a class="nav-link" href="{{ '/rehber/' | relative_url }}"><span class="tr">Rehberler</span><span class="en">Guides</span></a>
+        <a class="nav-link" href="{{ '/blog/' | relative_url }}"><span class="tr">Günlük</span><span class="en">Diary</span></a>
         <a class="nav-link" href="{{ '/#contact' | relative_url }}"><span class="tr">İletişim</span><span class="en">Contact</span></a>
         {%- unless page.tk_hesap %}
         <a class="nav-pill tk-nav-pill" href="{{ '/testerkulubu/' | relative_url }}" title="Tester Kulübü"><span aria-hidden="true">🧪</span><span class="tk-nav-yazi">Tester</span></a>
@@ -149,6 +151,7 @@
           <a href="{{ '/gizlilik/' | relative_url }}"><span class="tr">Gizlilik</span><span class="en">Privacy</span></a>
           {%- endif %}
           <a href="{{ '/rehber/' | relative_url }}"><span class="tr">Rehberler</span><span class="en">Guides</span></a>
+          <a href="{{ '/blog/' | relative_url }}"><span class="tr">Geliştirici günlüğü</span><span class="en">Dev diary</span></a>
           <a href="{{ '/hakkimizda/' | relative_url }}"><span class="tr">Hakkımızda</span><span class="en">About us</span></a>
           <a href="{{ '/sss/' | relative_url }}"><span class="tr">SSS</span><span class="en">FAQ</span></a>
           <a href="{{ '/developers.html' | relative_url }}"><span class="tr">Geliştiriciler</span><span class="en">Developers</span></a>

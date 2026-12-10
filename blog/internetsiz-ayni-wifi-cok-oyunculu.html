@@ -1,0 +1,82 @@
+---
+layout: "default"
+title: "İnternetsiz, hesapsız: Dedektif Bros'ta aynı Wi‑Fi'da çok oyunculu oyunu nasıl kurduk"
+description: "Sunucu kullanmadan 2–6 telefonu aynı Wi‑Fi üzerinden bir vakada buluşturmak için verdiğimiz kararları, kopmaları ve misafir ağlarda öğrendiklerimizi anlatıyoruz."
+title_en: "No internet, no accounts: how we built same‑Wi‑Fi multiplayer for Dedektif Bros"
+description_en: "The decisions behind bringing 2–6 phones together on one case over the same Wi‑Fi without a server, how we handle dropouts, and what guest networks taught us."
+tarih: "2026-12-11"
+kind: "blog"
+back: "/blog/"
+back_tr: "Geliştirici günlüğü"
+back_en: "Dev diary"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11 · MiroGames ekibi</p>
+<h1>İnternetsiz, hesapsız: Dedektif Bros'ta aynı Wi‑Fi'da çok oyunculu oyunu nasıl kurduk</h1>
+<p class="lead"><a href="/Store/dedektifbros/">Dedektif Bros</a>'u baştan bir masa oyunu gibi düşündük: aynı odada oturan iki ila altı kişi, her biri kendi telefonunda, aynı vaka dosyası üzerinde. Bu yazıda bunu internete, hesaba ve sunucuya ihtiyaç duymadan nasıl çalıştırdığımızı, yaklaşım düzeyinde anlatıyoruz. Vakaların içeriğine hiç girmiyoruz.</p>
+
+<h2>Neden sunucu yok?</h2>
+<p>Çok oyunculu bir oyunda ilk akla gelen yol, herkesi bir bulut sunucusunda buluşturmaktır. Ekim 2026'da yazdığımız karar belgesinde bu yolu ciddi biçimde tarttık ve bilerek bir kenara koyduk. Sunucu internet ister, her ay maliyet çıkarır, oyuncu verisinin bir yerde durması anlamına gelir ve en önemlisi sunucu kapanırsa oyun da ölür. Üç kişilik bir ekip için, aynı salonda oturan arkadaşların birbirine bir duvar ötesindeki makine üzerinden bağlanması da anlamsız geliyordu.</p>
+<p>Başka iki yolu da denedik ve eledik. Tarayıcıların eşler arası bağlantı teknolojisini kullanmak, her oyuncu için iki ayrı QR taramasını ve kopan herkesin yeniden taratmasını gerektiriyordu. Platformların kendi yakın cihaz servisleri ise iPhone ile Android'i birbirine göstermiyor; oysa arkadaş gruplarının çoğu karışık. Sonunda kendi küçük yerel ağ eklentimizi yazmaya karar verdik: odayı açan telefon aynı zamanda oyunun ev sahibi olur, diğerleri ona aynı Wi‑Fi üzerinden bağlanır.</p>
+
+<h2>Oda kodu, QR ve bir kamera iznini geri vermek</h2>
+<p>Bir oyuncu oda açtığında ekranda 6 haneli bir kod ve bir QR belirir. Kod yazılınca uygulama aynı ağda o kodu yayınlayan odayı arar. QR ise biraz daha akıllı: içinde odaya doğrudan giden bir yol da taşır, böylece ağ cihaz keşfini engellese bile katılım çoğu zaman yine olur.</p>
+<p>İlk sürümlerde uygulamanın içinde bir QR tarayıcı vardı. Ekim sonunda onu kaldırdık. Hem uygulamayı gözle görülür biçimde büyütüyordu hem de bir dedektif oyununun kamera izni istemesi bize doğru gelmiyordu. Artık QR'ı telefonun kendi kamerası okuyor; bağlantı Dedektif Bros'u açıyor ve oyuncu doğrudan odanın kapısına geliyor. Kod ile katılım ise her zaman yedek yol olarak duruyor. Hesap, e‑posta ya da giriş yok; odaya bir adla girilir.</p>
+
+<h2>Tek doğru kaynak: odayı açan telefon</h2>
+<p>Altı telefonun aynı vakayı aynı anda görmesi en zor kısımdı. Bizim cevabımız basit bir kural oldu: oyunun kuralları yalnızca odayı açan telefonda işler. Diğer telefonlar "şu soruya oy veriyorum" ya da "şu notu ekliyorum" gibi niyetlerini gönderir; ev sahibi bunu kurallardan geçirir ve herkese güncel tabloyu yollar.</p>
+<p>Başta her telefonun hamleleri kendisi tekrar oynamasını da düşündük. Vazgeçtik, çünkü oyunda saate ve rastgeleliğe bağlı anlar var; her cihaz bunları kendi başına hesaplasa tablolar yavaş yavaş birbirinden ayrılırdı. Üstelik hamle listesi gizli oyları da ele verirdi. Bir proje incelemesinde fark ettik ki her güncellemede vaka verisinin tamamını yolluyorduk; artık yalnızca vakanın anahtarı gidiyor ve her telefon vakayı kendi kopyasından kuruyor. Bu tek değişiklik her güncellemenin boyutunu kabaca on ikide birine indirdi.</p>
+
+<h2>Gizli oy ve çoğunluk kuralları</h2>
+<p>Final oylamasında herkes kimin oy verdiğini görür ama kime verdiğini göremez. Oylar ancak herkes oyunu verdikten sonra birlikte açılır. Bunu yalnızca ekranda gizlemekle yetinmedik: her telefona başkalarının oyu baştan gizlenmiş olarak gider, ev sahibinin kendi ekranı da aynı gizli görünümü alır. Odayı açmak kimseye bir avantaj vermemeli.</p>
+<p>Masa oyunlarındaki "en yüksek ses kazanır" sorununu da kurallarla çözmeye çalıştık. Bir soru, oyuncuların çoğu oy vermeden sorulmuyor. Eşitlikte bir kez yeniden oylanıyor. Geri dönüşü olmayan final oylaması da tek bir kişinin düğmesiyle değil, çoğunluk istediğinde açılıyor. Bu hesapların ayrıntısını <a href="/rehber/dedektif-bros-ekip-botlar-tek-basina.html">ekip oyunu rehberinde</a> anlattık.</p>
+
+<h2>Biri koparsa: bot devralır, oyuncu aynı koltuğa döner</h2>
+<p>Ev ortamında bağlantı kopar: biri telefonunu kilitler, biri mutfağa gider, Wi‑Fi bir anlığına gider gelir. Kopan oyuncu için önce 10 saniye bekliyoruz; bu sürede dönerse hiçbir şey olmamış gibi devam ediyor. Dönmezse yerine bir bot geçiyor ve oyun kimseyi beklemeden sürüyor. Oyuncu geri geldiğinde yeni biri olarak değil, aynı koltuğa, aynı rozet ve notlarla oturuyor. Final oylaması sırasında kopanın yerine bot oy verdiyse ve oyuncu oylama bitmeden döndüyse, botun oyu geri alınıyor ve karar yeniden oyuncuya bırakılıyor.</p>
+<p>Odayı açan telefonun kendisi düşerse oda kapanmıyor: katılım sırasına göre bağlı olan bir sonraki oyuncu aynı kodla odayı devralıyor. Burada iki telefonun aynı anda kendini ev sahibi sanması riskini, adaylara sırayla söz vererek önledik. Eski ev sahibi geri geldiğinde devrin olduğunu fark edip sıradan bir dedektif olarak masaya dönüyor. Ekim sonunda yakaladığımız inatçı bir hata da yarı açık bağlantılardı: ağ fiilen kopmuş ama telefon bunu fark etmemişse düğmeler donup kalıyordu. Artık uzun süre yanıt gelmezse bağlantı ölü sayılıyor ve normal geri dönüş akışı başlıyor.</p>
+
+<h2>Yerel ağ izinleri ve misafir Wi‑Fi'lar</h2>
+<p>iPhone, aynı ağdaki cihazları aramadan önce oyuncuya yerel ağ izni sorar. Bu pencereye neden gerektiğini açıkça yazdık. Asıl dikkat edilmesi gereken, izin reddedilince bağlantının sessizce başarısız olması. Bu yüzden bu durumu ayrıca yakalayıp oyuncuyu Ayarlar'daki Yerel Ağ bölümüne yönlendiren bir ekran gösteriyoruz. Android'in yeni sürümlerinde de yerel ağ erişimi ayrı bir korumaya dönüşüyor; orada da ret aynı açıklayıcı ekrana düşüyor. İzni uygulamanın ilk açılışında değil, ancak oyuncu oda kurmak ya da katılmak istediğinde gündeme getiriyoruz.</p>
+<p>En çok şaşırtan konu misafir ağları oldu. Otel, kafe ve bazı ev yönlendiricilerinin misafir ağları cihazları birbirinden bilerek ayırır; aynı Wi‑Fi'a bağlı iki telefon birbirini hiç göremez. Bunu kodla aşmak mümkün değil, o yüzden dürüst olmayı seçtik: "oda bulunamadı" ekranı misafir ağlarının cihazları ayırabileceğini söylüyor. Böyle durumlarda telefonlardan birinin kişisel erişim noktasını açması genellikle işe yarıyor. Hiçbiri olmazsa oyuncular aynı telefona eklenebiliyor ya da vaka tek başına oynanabiliyor.</p>
+
+<h2>Bunu nasıl test ettik?</h2>
+<p>Her değişiklikte altı telefonu masaya dizmek mümkün değildi. Bu yüzden önce sahte bir ağ yazdık: aynı test içinde birden fazla "cihaz" çalışıyor, istediğimiz anda birini koparabiliyor, ağdan tamamen çıkarabiliyor ya da yerel ağ iznini reddettirebiliyoruz. Bot devralma, aynı koltuğa dönüş, ev sahibi devri, gizli oyların gizli kalması ve oylama sırasındaki devir bu sahte ağ üzerinde otomatik testlerle kontrol ediliyor. Gerçek telefonlardaki denemeler bundan sonra geliyor.</p>
+
+<p>Öğrendiğimiz en önemli şey şu oldu: aynı Wi‑Fi'da oynamak teknik olarak kolay görünüyor, zorluk kopmalarda ve ağların farklı davranmasında saklı. Kopan birinin yüzünden altı kişinin beklememesi, dönenin de yerini kaybetmemesi bize en çok emek veren kısımdı. Oyuna yeni başlıyorsanız <a href="/rehber/dedektif-bros-baslangic.html">başlangıç rehberi</a> ve <a href="/rehber/dedektif-bros-celiski-ve-suclama-dosyasi.html">çelişki ve suçlama dosyası rehberi</a> iyi bir başlangıç noktası.</p>
+</div>
+
+<div class="en">
+<p class="rehber-tarih">2026-12-11 · MiroGames team</p>
+<h1>No internet, no accounts: how we built same‑Wi‑Fi multiplayer for Dedektif Bros</h1>
+<p class="lead">We designed <a href="/Store/dedektifbros/">Dedektif Bros</a> like a board game from day one: two to six people in the same room, each on their own phone, working the same case file. This post explains, at the level of approach, how we made that work without internet, accounts or a server. We stay well away from the contents of the cases.</p>
+
+<h2>Why no server?</h2>
+<p>The obvious way to build multiplayer is to meet everyone on a cloud server. In the decision document we wrote in October 2026 we weighed that option seriously and deliberately set it aside. A server needs internet, costs money every month, means player data sits somewhere, and above all, if the server goes away the game dies with it. For a team of three, routing friends who sit in the same living room through a machine somewhere far away also felt pointless.</p>
+<p>We looked at two other routes and dropped them too. Using the browser's peer‑to‑peer technology meant two separate QR scans per player, and another round of scanning for anyone who dropped out. The platforms' own nearby‑device services do not let an iPhone and an Android phone see each other, while most groups of friends are mixed. In the end we decided to write our own small local network plugin: the phone that opens the room also hosts the game, and everyone else connects to it over the same Wi‑Fi.</p>
+
+<h2>Room codes, QR codes and giving back a camera permission</h2>
+<p>When a player opens a room, a 6‑digit code and a QR code appear. Typing the code makes the app look for the room announcing that code on the same network. The QR code is a little smarter: it also carries a direct route to the room, so joining usually still works even when the network blocks device discovery.</p>
+<p>Early builds had a QR scanner inside the app. We removed it at the end of October. It made the app noticeably bigger, and a detective game asking for camera access did not feel right to us. Now the phone's own camera reads the QR code; the link opens Dedektif Bros and brings the player straight to the room's door. Joining by code always stays available as the fallback. There are no accounts, emails or logins; you enter a room with a name.</p>
+
+<h2>One source of truth: the phone that opened the room</h2>
+<p>Getting six phones to see the same case at the same moment was the hardest part. Our answer was one simple rule: the game rules run only on the phone that opened the room. The other phones send their intentions, such as "I vote for this question" or "I add this note"; the host passes them through the rules and sends everyone the updated picture.</p>
+<p>We also considered letting every phone replay the moves on its own. We dropped that idea, because the game has moments that depend on the clock and on randomness; if every device worked those out by itself, the boards would slowly drift apart. A list of moves would also give away the secret votes. During a project review we noticed we were sending the whole case data with every update; now only the case's key travels and each phone builds the case from its own copy. That single change cut each update to roughly a twelfth of its size.</p>
+
+<h2>Secret votes and majority rules</h2>
+<p>In the final vote everyone can see who has voted, but not for whom. The votes are revealed together only after everyone has voted. We did not stop at hiding them on screen: every phone receives the others' votes already hidden, and the host's own screen gets the same hidden view. Opening the room should not give anyone an edge.</p>
+<p>We also tried to solve the board‑game problem of "the loudest voice wins" with rules. A question is not asked until most players have voted. A tie gets one revote. And the final vote, which cannot be undone, opens when the majority asks for it, not when one person presses a button. We explain the maths behind this in the <a href="/rehber/dedektif-bros-ekip-botlar-tek-basina.html">team play guide</a>.</p>
+
+<h2>When someone drops: a bot takes over, the player returns to the same seat</h2>
+<p>At home, connections drop: someone locks their phone, someone goes to the kitchen, the Wi‑Fi blinks. For a player who drops we first wait 10 seconds; if they come back in that time, play continues as if nothing happened. If not, a bot takes their place and the game goes on without making anyone wait. When the player returns, they do not come back as a stranger but sit down in the same seat, with the same badge and notes. If the bot voted for them during the final vote and the player returns before the vote ends, the bot's vote is withdrawn and the decision goes back to the player.</p>
+<p>If the phone that opened the room drops, the room does not close: the next connected player in join order takes the room over under the same code. We avoided the risk of two phones both believing they are the host by giving candidates their turn one after another. When the old host comes back, it notices the handover and returns to the table as an ordinary detective. One stubborn bug we caught in late October was half‑open connections: if the network was effectively gone but the phone had not noticed, the buttons simply froze. Now a long silence counts as a dead connection and the normal rejoin flow starts.</p>
+
+<h2>Local network permissions and guest Wi‑Fi</h2>
+<p>Before an iPhone looks for devices on the same network, it asks the player for local network permission. We wrote a clear explanation of why it is needed into that prompt. The tricky part is that when permission is denied, the connection fails silently. So we detect that case separately and show a screen that points the player to the Local Network section in Settings. Newer Android versions are also turning local network access into a separate protection; there too, a refusal lands on the same explanatory screen. We bring the permission up only when the player wants to host or join a room, not on the app's first launch.</p>
+<p>The biggest surprise was guest networks. Guest networks in hotels, cafés and on some home routers deliberately keep devices apart; two phones on the same Wi‑Fi cannot see each other at all. No code can work around that, so we chose to be honest: the "room not found" screen says that guest networks may separate devices. In those cases, turning on a personal hotspot on one of the phones usually helps. If nothing works, players can be added on a single phone, or the case can be played solo.</p>
+
+<h2>How did we test it?</h2>
+<p>Lining up six phones on the table for every change was not realistic. So first we wrote a fake network: several "devices" run inside the same test, and at any moment we can drop one, remove it from the network entirely, or make it deny local network permission. Bot takeover, returning to the same seat, host handover, secret votes staying secret and handover during a vote are all checked by automated tests on that fake network. Testing on real phones comes after that.</p>
+
+<p>The most important thing we learned: playing on the same Wi‑Fi looks technically easy, but the difficulty hides in dropouts and in how differently networks behave. Making sure six people do not have to wait because of one dropout, and that the person who returns does not lose their place, took the most work. If you are new to the game, the <a href="/rehber/dedektif-bros-baslangic.html">getting started guide</a> and the <a href="/rehber/dedektif-bros-celiski-ve-suclama-dosyasi.html">contradictions and case file guide</a> are good places to begin.</p>
+</div>
+{% include blog-diger.html %}

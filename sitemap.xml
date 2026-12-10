@@ -7,7 +7,7 @@ sitemap: false
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for p in site.html_pages %}
 {%- unless p.sitemap == false or p.url contains '404' %}
-  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc></url>
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc>{% assign lm = p.son_guncelleme | default: p.tarih %}{% if lm %}<lastmod>{{ lm }}</lastmod>{% endif %}</url>
 {%- endunless %}
 {%- endfor %}
 </urlset>

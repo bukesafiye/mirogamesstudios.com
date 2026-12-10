@@ -1,0 +1,8 @@
+{%- assign yazilar = site.pages | where: "kind", "blog" | sort: "tarih" | reverse %}
+<h2><span class="tr">Günlükten diğer yazılar</span><span class="en">More from the dev diary</span></h2>
+<ul class="rehber-liste">
+{%- for r in yazilar %}{% if r.url != page.url %}
+{% include rehber-li.html r=r %}
+{%- endif %}{% endfor %}
+</ul>
+<p><a href="{{ '/blog/' | relative_url }}"><span class="tr">Tüm yazılar →</span><span class="en">All posts →</span></a> · <a href="{{ '/rehber/' | relative_url }}"><span class="tr">Oyun rehberleri →</span><span class="en">Game guides →</span></a></p>

@@ -1,0 +1,80 @@
+---
+layout: "default"
+title: "Kafamatik bulmacalarını nasıl üretiyoruz: üretici, çözücü ve tek çözüm"
+description: "Kafamatik'teki bölümleri elle çizmek yerine üretici ve çözücü programlarla nasıl kurduğumuzu, tek çözümü, zorluğu, yıldızları ve ipuçlarını nasıl hesapladığımızı anlatıyoruz."
+title_en: "How we make Kafamatik's puzzles: generators, solvers and a single solution"
+description_en: "How we build Kafamatik's levels with generator and solver programs instead of drawing them by hand, and how we compute the single solution, difficulty, stars and hints."
+tarih: "2026-12-11"
+kind: "blog"
+back: "/blog/"
+back_tr: "Geliştirici günlüğü"
+back_en: "Dev diary"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11 · MiroGames ekibi</p>
+<h1>Kafamatik bulmacalarını nasıl üretiyoruz: üretici, çözücü ve tek çözüm</h1>
+<p class="lead">Köprüler, Boru Ustası, Halka, Işıkları Söndür ve Vezir Barışı gibi oyunların bölümlerini elle çizmiyoruz. Her oyun için bir üretici ve bir çözücü yazıyoruz; bölümleri onlar kuruyor, biz de kuralları koyuyoruz. Bu yazıda o düzenin nasıl çalıştığını kendi kodumuzdan örneklerle anlatıyoruz.</p>
+
+<h2>Önce kurallar, sonra bölümler</h2>
+<p><a href="/Store/kafamatik/">Kafamatik</a>'e eklediğimiz her mantık oyununun kuralları ayrı bir dosyada duruyor. Bu dosyada ekranla ilgili tek satır yok: aynı kod hem telefonda oyunun içinde, hem de bilgisayarda bölüm üreten betiklerde çalışıyor. Böylece oyuncunun gördüğü kuralla bölümü denetleyen kural asla birbirinden ayrışmıyor.</p>
+<p>Bölümler bu kurallardan bir üretici betikle çıkıyor. Üretici rastgele sayı kullanıyor ama sabit bir tohumdan başlıyor; yani betiği bugün de bir ay sonra da çalıştırsak aynı bölümler çıkıyor. Ortaya çıkan bölüm dosyasının başında "elle düzenlemeyin" notu var. Bir bölümü beğenmezsek dosyayı değil üreticinin ayarlarını değiştiriyoruz. Köprüler, Halka ve Boru Ustası'nın ilk sürümleri bu düzenle 24 Ekim'de, her biri 20 bölümle oyuna girdi; Vezir Barışı üç gün sonra geldi.</p>
+
+<h2>Tek çözüm şartı</h2>
+<p>Bir mantık bulmacasında birden fazla doğru cevap olması oyuncuyu yarı yolda bırakır: akıl yürüterek ilerleyen biri bir noktada tahmin etmek zorunda kalır. Bu yüzden her bölümün tam olarak bir çözümü olmasını şart koştuk.</p>
+<p>Köprüler'de üretici önce bir adadan başlayıp kesişmeyen köprülerle bir ağ büyütüyor, sonra bazı komşular arasına fazladan köprüler ekleyip ağda döngüler oluşturuyor. Ardından her adaya kaç köprü bağlandığını sayıp adanın üzerine yazıyor ve gizli ağı siliyor. Elde yalnızca sayılar kalınca çözücü devreye giriyor: bulmacayı baştan çözüyor ve ikinci bir çözüm bulduğu anda duruyor. Çözüm sayısı bir değilse aday atılıyor ve yenisi deneniyor.</p>
+<p>Halka'da yol biraz farklı. Üretici önce rastgele ama deliksiz bir bölge büyütüyor; bu bölgenin sınırı tek bir kapalı halka oluyor. Başta bütün karelerin sayısı yazılı. Sonra sayılar karışık sırayla tek tek siliniyor; her silmeden sonra çözücü bulmacanın hâlâ tek çözümlü olup olmadığına bakıyor. Tek çözüm bozulursa o sayı geri konuyor. İlk bölümlerde kuralları öğretmek için birkaç fazladan sayı bilerek bırakılıyor.</p>
+
+<h2>Zorluğu ölçmek: Kolay, Orta, Zor, Uzman</h2>
+<p>Bölüm ekranındaki Kolay, Orta, Zor ve Uzman etiketleri tahmine dayanmıyor; her oyunda zorluğu ölçebilecek bir sayı aradık. Köprüler'de bu sayı, "tek ağ" kuralını bilmeyen daha saf bir çözücünün kaç kez tahmin etmek zorunda kaldığı. Kolay bölümler hiç tahmin gerektirmiyor, yani yalnızca sayılardan çıkıyor; Orta için bir iki, Zor için iki ile dört, Uzman için dört ile dokuz tahmin hedefleniyor. Üretici her bölüm için kırk tek çözümlü aday üretiyor ve hedefe en yakın olanı seçiyor. Harita da büyüyor: Kolay bölümler 6×6'da beş adayla başlıyor, son Uzman bölüm 10×10'da 25 ada içeriyor.</p>
+<p>Halka'da ölçü, çözücünün ne tür bir akıl yürütmeye ihtiyaç duyduğu. Sıfırıncı derecede yalnızca zorunlu hamleler yetiyor. Birinci derecede "bu kenarı çizersem çelişki çıkar mı?" diye denemek gerekiyor. Hiçbir bölüm körlemesine tahmin gerektirmiyor. Boru Ustası'nda ise zorluğu tahtanın boyu ve çözüm için gereken en az dokunuş belirliyor: 4×4 Kolay tahtalardan 8×8 Uzman tahtalara doğru bu sayı adım adım artıyor.</p>
+
+<h2>En kısa çözüm ve yıldızlar</h2>
+<p>Hamle sayılan oyunlarda yıldızları en kısa çözüme göre veriyoruz. Bunun için her bölümün en kısa çözümünü kesin olarak bilmemiz gerekiyor. Işıkları Söndür'de bir lambaya basmak onu ve komşularını yakıp söndürüyor; iki kez basmak hiç basmamakla aynı. Bu yüzden bulmaca, ikili sayılarla kurulan bir denklem sistemine dönüşüyor. Çözücü sistemi eleme yöntemiyle çözüyor, sonra çözümü değiştirmeden eklenebilecek bütün basış kombinasyonlarını tek tek deneyip en kısasını buluyor.</p>
+<p>Burada bir hatayı sonradan yakaladık. Bazı tahtalarda aynı sayıda basışla bitiren birden fazla yol vardı; bu da ipucunun ve "en kısa yol" mesajının oyuncuya kafa karıştırıcı gelmesine yol açabiliyordu. 19 Kasım'da kurala bir şart daha ekledik: en kısa çözüm de tek olmalı. Birkaç bölüm yeniden üretildi; 4×4 tahtada altı basışlık ve tek yolu olan bir tahta bulunamadığı için o bölüm beş basışa indi.</p>
+<p>Işıklar'da en kısa yol kadar basışla bitirene üç, üç fazlasına kadar iki yıldız veriliyor. Boru Ustası'nda en kısa yol, her borunun doğru yöne dönmesi için gereken dokunuşların toplamı; buna iki dokunuş pay bırakıyoruz. Vezir Barışı'nın Kavgacı Vezirler bölümünde ise çözücü, tahtanın olası bütün durumlarını yakından uzağa doğru tarayarak barışa en az kaç hamlede varıldığını buluyor.</p>
+
+<h2>İpuçları da çözücüden geliyor</h2>
+<p>İpucu metinlerini bölüm bölüm elle yazmıyoruz; ipucu, çözücünün oyuncunun o anki tahtasına bakmasıyla oluşuyor. Işıklar'da çözücü mevcut tahtadan en kısa çözümü hesaplıyor ve o çözümdeki bir lambayı parlatıyor. Boru Ustası'nda yanlış duran bir boru doğru yöne çevrilip sabitleniyor; mümkünse suyun zaten ulaştığı bir boru seçiliyor ki akışın ilerlediği görülsün. Köprüler'de önce eksik bir köprü kuruluyor, eksik yoksa yanlış bir köprü geri alınıyor. Kavgacı Vezirler'de çözücü o anki dizilişten yeniden arama yapıp en kısa yolun ilk hamlesini gösteriyor.</p>
+<p>Her bölümde birkaç ücretsiz ipucu var ve ipucu yıldızı sınırlıyor: bir ipucuyla en çok iki, daha fazlasıyla bir yıldız alınabiliyor. Oyuncunun ipucuyla takıldığı yeri aşıp yine de bölümü bitirebilmesini, ama ipucusuz çözümün daha değerli kalmasını istedik.</p>
+
+<h2>Herkese aynı Günün Bulmacası</h2>
+<p>Günün Bulmacası için sunucu kullanmıyoruz. Cihazdaki tarih bir sayıya çevriliyor, bu sayı rastgele sayı üretecinin tohumu oluyor ve bulmaca o tohumdan üretiliyor. Aynı tarihte oyunu açan herkes aynı bulmacayı görüyor ve internet bağlantısı gerekmiyor. Hangi oyunun geleceği de günlere göre sırayla dönüyor. Vezir Barışı sıraya girdiği gün üç türden biri çıkıyor ve 6×6 bir tahta bir saniyeden kısa sürede üretiliyor; telefonda beklemeden açılması bizim için şarttı.</p>
+<p>Bütün bunların ardında bir de kontrol adımı var. Her derlemeden önce çalışan kontrol betiği bütün bölümleri yeniden çözüyor: Işıklar'da tahtanın yanık başladığını, kayıtlı en kısa yolun gerçekten en kısa olduğunu, o uzunlukta tek bir yol bulunduğunu ve bu yolun tahtayı söndürdüğünü tek tek doğruluyor. Bir şart tutmazsa derleme duruyor.</p>
+
+<p>Bu düzenden öğrendiğimiz en önemli şey, bulmaca tasarımında asıl işin bölüm çizmek değil, iyi bir çözücü yazmak olduğu. Çözücü bir kez sağlam olunca tek çözüm, zorluk, yıldız ve ipucu aynı yerden çıkıyor. Şimdi aynı yaklaşımı yeni bölüm türlerine taşıyoruz. Oyunların çözüm tekniklerini merak ediyorsanız rehberlerimize bakabilirsiniz: <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Köprüler</a>, <a href="/rehber/kafamatik-boru-ustasi-az-dokunus.html">Boru Ustası</a>, <a href="/rehber/kafamatik-halka-cozum-teknikleri.html">Halka</a>, <a href="/rehber/kafamatik-isiklari-sondur-kovalama-yontemi.html">Işıkları Söndür</a>, <a href="/rehber/kafamatik-vezir-barisi-bakis-teknikleri.html">Vezir Barışı</a>, <a href="/rehber/kafamatik-miknatislar-cozum-teknikleri.html">Mıknatıslar</a>, <a href="/rehber/kafamatik-sifre-kasasi-ipucu-okuma.html">Şifre Kasası</a> ve <a href="/rehber/kafamatik-kelime-kavsagi-istaka-takas.html">Kelime Kavşağı</a>.</p>
+</div>
+
+<div class="en">
+<p class="rehber-tarih">2026-12-11 · MiroGames team</p>
+<h1>How we make Kafamatik's puzzles: generators, solvers and a single solution</h1>
+<p class="lead">We don't draw the levels of games like Bridges, Pipe Master, Loop, Lights Out and Queen's Peace by hand. For each game we write a generator and a solver; they build the levels and we set the rules. In this post we explain how that works, with examples from our own code.</p>
+
+<h2>Rules first, levels second</h2>
+<p>Every logic game we add to <a href="/Store/kafamatik/">Kafamatik</a> keeps its rules in a separate file. That file has no screen code at all: the same code runs inside the game on the phone and in the scripts that generate levels on our computers. So the rule the player sees and the rule that checks the level can never drift apart.</p>
+<p>Levels come out of those rules through a generator script. The generator uses random numbers, but from a fixed seed, so running it today or a month from now gives the same levels. The resulting level file starts with a "do not edit by hand" note. If we don't like a level, we change the generator's settings, not the file. The first versions of Bridges, Loop and Pipe Master entered the game this way on 24 October, each with 20 levels; Queen's Peace followed three days later.</p>
+
+<h2>The single-solution rule</h2>
+<p>A logic puzzle with more than one correct answer leaves the player stranded halfway: someone who reasons their way forward is eventually forced to guess. So we require every level to have exactly one solution.</p>
+<p>In Bridges, the generator starts from one island and grows a network of non-crossing bridges, then adds extra bridges between some neighbours to create loops. It then counts how many bridges touch each island, writes that number on the island and throws the hidden network away. With only the numbers left, the solver steps in: it solves the puzzle from scratch and stops as soon as it finds a second solution. If the count isn't one, the candidate is discarded and another is tried.</p>
+<p>Loop works a little differently. The generator first grows a random region with no holes, whose border forms one closed loop. At the start every cell shows its number. The numbers are then removed one by one in shuffled order, and after each removal the solver checks that the puzzle still has a single solution. If it doesn't, the number goes back. On the first levels a few extra numbers are left on purpose to teach the rules.</p>
+
+<h2>Measuring difficulty: Easy, Medium, Hard, Expert</h2>
+<p>The Easy, Medium, Hard and Expert labels on the level screen aren't guesses; for each game we looked for a number that measures difficulty. In Bridges it is how many times a simpler solver that doesn't know the "one network" rule has to guess. Easy levels need no guesses at all, so they follow from the numbers alone; Medium aims for one or two, Hard for two to four, Expert for four to nine. For each level the generator makes forty single-solution candidates and keeps the one closest to the target. The map grows too: Easy starts on 6×6 with five islands, and the last Expert level has 25 islands on 10×10.</p>
+<p>In Loop the measure is what kind of reasoning the solver needs. Grade zero needs only forced moves. Grade one needs trying "if I draw this edge, does it lead to a contradiction?". No level requires blind guessing. In Pipe Master, difficulty comes from the board size and the fewest taps needed to solve it, rising step by step from 4×4 Easy boards to 8×8 Expert ones.</p>
+
+<h2>The shortest solution and stars</h2>
+<p>In games that count moves, stars depend on the shortest solution, so we have to know it exactly for every level. In Lights Out, pressing a lamp toggles it and its neighbours, and pressing twice is the same as not pressing. That turns the puzzle into a system of equations over binary numbers. The solver solves it by elimination, then tries every combination of presses that can be added without changing the result, and keeps the shortest.</p>
+<p>We caught a problem here later on. Some boards had more than one way to finish in the same smallest number of presses, which could make the hint and the "shortest way" message confusing. On 19 November we added one more condition: the shortest solution must be unique as well. A few levels were regenerated; since no 4×4 board with a single six-press solution could be found, that level dropped to five presses.</p>
+<p>In Lights Out, finishing in the shortest number of presses earns three stars and up to three more earns two. In Pipe Master the shortest way is the total of taps needed to turn each pipe into place, and we allow two extra taps for three stars. In the Quarrelling Queens section of Queen's Peace, the solver explores every reachable position from nearest to farthest to find the fewest moves to peace.</p>
+
+<h2>Hints come from the solver too</h2>
+<p>We don't write hint texts level by level; a hint is the solver looking at the player's current board. In Lights Out it computes the shortest solution from the board as it stands and highlights one lamp of it. In Pipe Master a wrong pipe is turned into place and locked, preferably one the water already reaches, so the flow visibly moves on. In Bridges a missing bridge is added first, and if none is missing, a wrong one is taken back. In Quarrelling Queens the solver searches again from the current position and shows the first move of the shortest path.</p>
+<p>Each level has a few free hints, and hints cap the stars: one hint allows at most two stars, more allow one. We wanted players to get past the point where they are stuck and still finish, while keeping a hint-free solve worth more.</p>
+
+<h2>The same Daily Puzzle for everyone</h2>
+<p>The Daily Puzzle uses no server. The date on the device is turned into a number, that number seeds the random number generator, and the puzzle is generated from that seed. Everyone who opens the game on the same date sees the same puzzle, and no internet connection is needed. Which game comes up also rotates by day. When it is Queen's Peace's turn, one of three kinds appears, and a 6×6 board is generated in under a second; opening without a wait on a phone was a must for us.</p>
+<p>Behind all of this is a check step. A check script that runs before every build solves all the levels again: in Lights Out it confirms one by one that the board starts lit, that the stored shortest path really is the shortest, that only one path of that length exists, and that the path switches the board off. If any condition fails, the build stops.</p>
+
+<p>The main lesson from this setup is that the real work in puzzle design isn't drawing levels but writing a good solver. Once the solver is solid, the single solution, the difficulty, the stars and the hints all come from the same place. We are now carrying the same approach to new kinds of levels. If you're curious about solving techniques, have a look at our guides: <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Bridges</a>, <a href="/rehber/kafamatik-boru-ustasi-az-dokunus.html">Pipe Master</a>, <a href="/rehber/kafamatik-halka-cozum-teknikleri.html">Loop</a>, <a href="/rehber/kafamatik-isiklari-sondur-kovalama-yontemi.html">Lights Out</a>, <a href="/rehber/kafamatik-vezir-barisi-bakis-teknikleri.html">Queen's Peace</a>, <a href="/rehber/kafamatik-miknatislar-cozum-teknikleri.html">Magnets</a>, <a href="/rehber/kafamatik-sifre-kasasi-ipucu-okuma.html">Safe Cracker</a> and <a href="/rehber/kafamatik-kelime-kavsagi-istaka-takas.html">Word Crossing</a>.</p>
+</div>
+{% include blog-diger.html %}

@@ -1,0 +1,76 @@
+---
+layout: "default"
+title: "Hayalet Vardiya'yı Unity'den web teknolojisine taşımak"
+description: "Hayalet Vardiya'nın Unity sürümünü aynı oyun kalacak şekilde Capacitor ile yeniden kurduk; oyuncu için ne değişti, bizim için ne kolaylaştı, ne zorlaştı."
+title_en: "Moving GhostShift from Unity to web technology"
+description_en: "We rebuilt the Unity version of GhostShift with Capacitor so that it stayed the same game; here is what changed for players and what got easier or harder for us."
+tarih: "2026-12-11"
+kind: "blog"
+back: "/blog/"
+back_tr: "Geliştirici günlüğü"
+back_en: "Dev diary"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11 · MiroGames ekibi</p>
+<h1>Hayalet Vardiya'yı Unity'den web teknolojisine taşımak</h1>
+<p class="lead">Hayalet Vardiya önce Unity ile yazıldı ve Google Play'e o haliyle hazırlandı. İki haftadan kısa bir süre sonra aynı oyunu Capacitor ve düz JavaScript ile baştan kurduk. Bu yazıda bunu nasıl yaptığımızı, oyuncu açısından neyin değiştiğini ve bize neler kazandırıp neler kaybettirdiğini anlatıyoruz.</p>
+
+<h2>Unity'de geçen ilk iki hafta</h2>
+<p><a href="/Store/ghostshift/">Hayalet Vardiya</a>'nın ilk oynanabilir sürümü 11 Ekim 2026'da Unity projesi olarak doğdu. Prototipte ilginç bir tercih yapmıştık: sahnedeki her şey kodla üretiliyordu. Müşteriler basit şekillerden çiziliyor, arayüz kodla kuruluyor, sesler ve müzik de kodla sentezleniyordu. Projede hazır bir görsel ya da ses dosyası neredeyse yoktu.</p>
+<p>Sonraki günlerde oyun hızla büyüdü: 20 gecelik hikâye, gece kuralı havuzu, gece olayları, sonsuz vardiya ve günün vardiyası modları, cüzdan ve dükkân. 18 Ekim'de mağaza hazırlıklarına başladık, 25 Ekim'de Android paketi 1.0.3 sürümüne (build 8) geldi. Bu arada Android paketini küçültmek için de uğraştık; kod ayıklama ile paket yaklaşık 25 MB'tan 20 MB'a indi.</p>
+
+<h2>Neden web teknolojisi?</h2>
+<p>Stüdyo olarak iki yolu da kullanıyoruz. <a href="/Store/lostfoundgame/">Kayıp Eşya Bürosu</a> ve <a href="/Store/alchemyshop/">Simyacının Dükkânı</a> Unity ile geliştirildi; <a href="/Store/cuppa/">CUPPA</a>, <a href="/Store/kafamatik/">Kafamatik</a> ve <a href="/Store/linestank/">LineStank</a> ise Capacitor ile, yani web teknolojisini bir telefon uygulamasının içine koyarak yapıldı. Hayalet Vardiya'nın oyun mantığı ağır bir fizik ya da 3B sahne istemiyordu; kartlar, paneller, müşteri portreleri ve zamanlayıcılardan oluşuyordu. Bu tür bir oyun için web tarafında zaten elimizde olan araçlar (güncelleme penceresi, mağaza puanı isteği, ortak yardımcı kodlar, yükleme betikleri) diğer oyunlarla paylaşılabiliyordu. Her oyun için ayrı bir motor bakımı yapmak yerine bu araçları tek yerden güncellemek, küçük bir ekip için ciddi bir zaman kazancıydı.</p>
+
+<h2>Birebir taşıma: aynı koordinatlar, aynı kurallar</h2>
+<p>Hedefimiz yeni bir oyun yapmak değil, aynı oyunu başka bir zeminde çalıştırmaktı. Bu yüzden klasik görünümü Unity arayüzünün aynı 820x1600 yerleşimi, aynı koordinatları ve aynı kurulma sırasıyla HTML'e aktardık. Böylece her ekranı Unity kodunun karşısına koyup satır satır kontrol edebildik. Metinler doğrudan Unity kaynaklarından üretildi; sesler yine dosyadan değil, aynı dalga fonksiyonlarıyla tarayıcının ses arayüzünde oyun açılırken sentezleniyor.</p>
+<p>Uygulama kimliği ve imza anahtarı aynı kaldı, sürüm numarası da kaldığı yerden devam etti: web tabanlı ilk sürüm 26 Ekim'de 1.1.0 (build 9) olarak çıktı. Oyuncu açısından bu, ayrı bir uygulama değil, sıradan bir güncellemeydi.</p>
+
+<h2>Oyuncu için ne değişti?</h2>
+<p>En görünür yenilik ikinci bir tasarımdı. Ayarlardan ya da ana menüden "Klasik" ile "Yeni nesil" arasında seçim yapılabiliyor. Yeni nesil görünümde müşteriler hazır çizilmiş portreler; her portrenin bir de siyah gözlü hayalet ikizi var. Bu görünümde gölge ve altı parmak ipuçları yok, çünkü çizimlerle bunları güvenilir biçimde göstermek zordu. Kurallar ve oyun akışı iki görünümde de aynı.</p>
+<p>Paket de küçüldü: Unity'nin Android paketi 20 MB civarındayken, en son web tabanlı paketimiz 10 MB'ın biraz altında. Sonraki haftalarda 90 ve 120 Hz ekranlarda oyunu yaklaşık 60 karede tuttuk ki telefon boşuna ısınmasın; sığmayan brifing metinlerini kırpmak yerine kaydırılabilir yaptık. Aralık'ta Android'e Patronun Kasası adıyla uygulama içi satın almayı ekledik ve oyun içi parayı gerçek fiyatlarla karışmasın diye sikke simgesiyle göstermeye başladık. İlerlemeyle ilgili kayıtları Unity sürümündeki anahtar adlarıyla tutmaya devam ettik.</p>
+
+<h2>Neler kolaylaştı?</h2>
+<p>En büyük fark geliştirme döngüsünde oldu. Oyunu bilgisayarda bir tarayıcı sekmesinde açıp bir değişikliği saniyeler içinde görebiliyoruz; her deneme için motorun derlemesini beklemek gerekmiyor. Diğer web oyunlarımızla paylaştığımız ortak kod bir yerde düzeltildiğinde Hayalet Vardiya'ya da kolayca aktarılabiliyor; örneğin Android geri tuşunun önce güncelleme sorusunu kapatması bu yolla geldi.</p>
+<p>Sürüm çıkarmak da hızlandı. 26 Ekim'deki 1.1.0'dan 11 Aralık'taki 1.1.12'ye kadar on üç sürüm yayımladık. Android tarafında kod küçültme kurallarıyla derlenmiş kod 7,8 MB'tan 1 MB'a indi. Uygulama içi satın almayı da üçüncü taraf bir paket kullanmadan, kendi küçük köprümüzle Google Play'in faturalandırma kütüphanesine bağladık.</p>
+
+<h2>Neler zorlaştı?</h2>
+<p>Unity'nin bize hiç düşündürmediği pek çok şeyi kendimiz yazmak zorunda kaldık: kayıt sistemi, tohumlu rastgele sayı üretimi, zamanı yavaşlatıp durdurabilen bir oyun saati, gecikmeli işler için eşyordamlar ve Unity'deki gibi merkezden hizalanan bir yerleşim sistemi. Bunlar küçük parçalar ama her biri, oyunun eskisi gibi hissettirmesi için doğru çalışmak zorundaydı.</p>
+<p>Dokunmatik giriş her iki dünyada da sürpriz çıkardı. Unity sürümünde iOS'ta dokunuşlar iki kez algılanıyordu ve 0,25 saniye içindeki ikinci tıklamayı yok saymak zorunda kalmıştık. Web sürümünde ise iOS bazen ilk tıklamayı yutuyordu; düğmeleri parmak kaldırıldığında tetiklenecek şekilde yeniden yazdık. Platform tarafında da iş bitmedi: iOS için oyuna özgü bir yerel kabuk hazırladık, Android 15 ve 16'nın uçtan uca ekran düzenine uyum sağladık ve Google Play'in büyük ekran uyarısı yüzünden ekran yönü kilidini manifestten koda taşıdık. App Store incelemesi sırasında mağaza metinlerini ve görselleri de diğer oyunlarımızdan ayrışacak, tamamen bu oyuna özgü olacak şekilde yeniden yazdık.</p>
+
+<h2>Öğrendiklerimiz ve sırada ne var</h2>
+<p>Bu geçişten çıkardığımız ders, motoru oyunun ihtiyacına göre seçmek gerektiği oldu. Hayalet Vardiya gibi arayüz ağırlıklı bir oyunda web teknolojisi bize daha hızlı deneme, daha küçük paket ve diğer oyunlarla ortak bir altyapı verdi. Karşılığında, motorun hazır verdiği temel parçaları kendimiz yazmak ve her platformun küçük tuhaflıklarıyla tek tek uğraşmak zorunda kaldık. Unity'yi bırakmadık; başka oyunlarımızda kullanmaya devam ediyoruz. Hayalet Vardiya'da ise sırada yeni nesil görünüm için eksik kalan çizimleri tamamlamak var. Oyuna yeni başlıyorsanız <a href="/rehber/hayalet-vardiya-baslangic.html">başlangıç rehberimize</a> göz atabilir, yeni sürümleri herkesten önce denemek isterseniz <a href="/testerkulubu/">test kulübümüze</a> katılabilirsiniz.</p>
+</div>
+
+<div class="en">
+<p class="rehber-tarih">2026-12-11 · MiroGames team</p>
+<h1>Moving GhostShift from Unity to web technology</h1>
+<p class="lead">GhostShift was first written in Unity and prepared for Google Play in that form. Less than two weeks later we rebuilt the same game from scratch with Capacitor and plain JavaScript. In this post we explain how we did it, what changed for players, and what it gained and cost us.</p>
+
+<h2>The first two weeks in Unity</h2>
+<p>The first playable version of <a href="/Store/ghostshift/">GhostShift</a> was born as a Unity project on 11 October 2026. The prototype made an unusual choice: everything in the scene was generated by code. Customers were drawn from simple shapes, the interface was built in code, and the sounds and music were synthesized in code too. The project contained almost no ready-made image or audio files.</p>
+<p>Over the following days the game grew quickly: a 20-night story, a pool of nightly rules, night events, the endless and daily shift modes, a wallet and a shop. On 18 October we started preparing the store releases, and by 25 October the Android build had reached version 1.0.3 (build 8). Along the way we also worked on the package size; code stripping took it from about 25 MB down to 20 MB.</p>
+
+<h2>Why web technology?</h2>
+<p>As a studio we use both approaches. <a href="/Store/lostfoundgame/">Lost &amp; Found Office</a> and <a href="/Store/alchemyshop/">Alchemist's Shop</a> were made in Unity, while <a href="/Store/cuppa/">CUPPA</a>, <a href="/Store/kafamatik/">Kafamatik</a> and <a href="/Store/linestank/">LineStank</a> were made with Capacitor, which wraps web technology inside a phone app. GhostShift's gameplay did not need heavy physics or a 3D scene; it is made of cards, panels, customer portraits and timers. For a game like that, the web tools we already had (an update dialog, the store rating prompt, shared helper code, upload scripts) could be shared with our other games. Updating those tools in one place instead of maintaining a separate engine setup for each game is a real time saver for a small team.</p>
+
+<h2>A one-to-one port: same coordinates, same rules</h2>
+<p>Our goal was not to make a new game but to run the same game on a different foundation. So we moved the classic look to HTML with the same 820x1600 layout as the Unity interface, the same coordinates and the same build order. That let us put every screen next to the Unity code and check it line by line. The texts were generated directly from the Unity sources, and the sounds are still not files: they are synthesized with the same wave functions through the browser's audio interface when the game starts.</p>
+<p>The app ID and signing key stayed the same, and the version number simply continued: the first web-based release came out on 26 October as 1.1.0 (build 9). For players this was an ordinary update, not a separate app.</p>
+
+<h2>What changed for players?</h2>
+<p>The most visible addition was a second visual style. In Settings or on the main menu you can choose between "Classic" and "Next-gen". In the next-gen look the customers are finished portrait drawings, and each portrait has a black-eyed ghost twin. This look leaves out the shadow and six-finger clues, because they were hard to show reliably in the drawings. The rules and the flow of the game are the same in both styles.</p>
+<p>The package also got smaller: the Unity Android bundle was around 20 MB, while our latest web-based bundle is just under 10 MB. In the following weeks we kept the game at about 60 frames per second on 90 and 120 Hz screens so phones do not heat up for nothing, and briefing texts that did not fit became scrollable instead of being cut off. In December we added in-app purchases on Android under the name "the owner's safe", and started showing in-game money with a coin icon so it cannot be confused with real prices. We kept saving progress under the same key names the Unity version used.</p>
+
+<h2>What got easier?</h2>
+<p>The biggest difference was in the development loop. We can open the game in a browser tab on a computer and see a change within seconds, without waiting for an engine build on every try. When shared code used by our other web games is fixed in one place, the fix can easily be brought into GhostShift as well; for example, the Android back key closing the update question first came in this way.</p>
+<p>Shipping also got faster. Between 1.1.0 on 26 October and 1.1.12 on 11 December we released thirteen versions. On Android, code shrinking rules took the compiled code from 7.8 MB down to 1 MB. We also connected in-app purchases to Google Play's billing library through our own small bridge, without a third-party package.</p>
+
+<h2>What got harder?</h2>
+<p>We had to write many things ourselves that Unity had never made us think about: a save system, seeded random numbers, a game clock that can slow down and pause, coroutines for delayed actions, and a layout system that anchors from the centre like Unity does. These are small pieces, but each had to work correctly for the game to feel the way it did before.</p>
+<p>Touch input surprised us in both worlds. In the Unity version, taps on iOS were registered twice and we had to ignore a second click within 0.25 seconds. In the web version, iOS sometimes swallowed the first click instead, so we rewrote the buttons to fire when the finger is lifted. The platform side kept us busy too: we built a game-specific native shell for iOS, adapted to the edge-to-edge layout of Android 15 and 16, and moved the screen orientation lock from the manifest into code because of a Google Play large-screen warning. During App Store review we also rewrote the store texts and images so they are clearly specific to this game rather than shared with our others.</p>
+
+<h2>What we learned and what's next</h2>
+<p>The lesson we took from this move is to choose the engine based on what the game needs. For an interface-heavy game like GhostShift, web technology gave us faster iteration, a smaller package and a foundation shared with our other games. In return, we had to write the basic pieces an engine gives you for free and deal with each platform's small quirks one by one. We have not left Unity behind; we keep using it in other games. For GhostShift, next up is finishing the art that the next-gen look is still missing. If you are new to the game, have a look at our <a href="/rehber/hayalet-vardiya-baslangic.html">getting started guide</a>, and if you want to try new versions before everyone else, you can join our <a href="/testerkulubu/">tester club</a>.</p>
+</div>
+{% include blog-diger.html %}

@@ -1,0 +1,72 @@
+---
+layout: "default"
+title: "Hesapsız ve sunucusuz: internetsiz oyunlarda ilerlemeyi nasıl saklıyoruz"
+description: "Kayıtların cihazda nerede durduğu, kayıt biçimi değişince eski ilerlemenin nasıl taşındığı ve bozuk bir kayda karşı aldığımız önlemler."
+title_en: "No accounts, no servers: how our offline games keep your progress"
+description_en: "Where saves live on the device, how old progress is carried over when the save format changes, and what we do about corrupted saves."
+tarih: "2026-12-11"
+kind: "blog"
+back: "/blog/"
+back_tr: "Geliştirici günlüğü"
+back_en: "Dev diary"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11 · MiroGames ekibi</p>
+<h1>Hesapsız ve sunucusuz: internetsiz oyunlarda ilerlemeyi nasıl saklıyoruz</h1>
+<p class="lead">Oyunlarımızın çoğunda giriş ekranı, kullanıcı adı ya da bizim tuttuğumuz bir sunucu yok. Bu, oyuncunun bütün emeğinin telefonundaki birkaç kilobaytlık bir kayıtta durduğu anlamına geliyor. Bu yazıda o kaydı nasıl tuttuğumuzu, nasıl büyüttüğümüzü ve bozulmasın diye neler yaptığımızı anlatıyoruz.</p>
+
+<h2>Neden hesap istemiyoruz</h2>
+<p>Üç kişilik bir ekibiz. Bir hesap sistemi kurmak; şifre sıfırlama, veri silme talepleri, sunucu bakımı ve güvenlik sorumluluğu demek. Bulmaca, savunma ya da dükkân işletme oyunları için bunun oyuncuya kattığı şey azdı. Bu yüzden <a href="/Store/linestank/">LineStank</a>, <a href="/Store/alchemyshop/">Simyacının Dükkânı</a> ve <a href="/Store/kafamatik/">Kafamatik</a> gibi oyunlarda ilerleme yalnızca cihazda duruyor ve oyunlar internetsiz oynanıyor. Gizlilik sayfalarımızda da bunu açıkça yazıyoruz: oyunun dışarıya gönderdiği tek şey, açılışta mağazaya sorulan sürüm kontrolü; onda da yalnızca uygulama kimliği ve ülke kodu var. Toplamadığımız veriyi kaybetmemiz, sızdırmamız ya da yanlış kullanmamız da mümkün değil.</p>
+
+<h2>Kayıt cihazda nerede duruyor</h2>
+<p>Web teknolojisiyle yazıp Capacitor ile paketlediğimiz oyunlarda ilerleme, uygulamanın kendi tarayıcı deposunda tek bir JSON nesnesi olarak tutuluyor. <a href="/Store/cuppa/">CUPPA</a>'da bir adım daha attık: aynı kayıt hem bu depoya hem de işletim sisteminin yerel ayar deposuna yazılıyor. Bazı cihazlarda tarayıcı deposu yer açmak için temizlenebiliyor; uygulama açılınca yerel depodaki kopya okunuyor ve ona öncelik veriliyor. Kodda bir sıra kuralı da var: yerel kopya okunmadan ona yazılmıyor, yoksa yeni açılmış boş bir depo eski ilerlemenin üstüne yazabilirdi.</p>
+<p>Unity ile yaptığımız Simyacının Dükkânı'nda kayıt, uygulamanın kalıcı veri klasöründe okunabilir bir JSON dosyası. Ses düzeyi, dil ve yazı boyutu gibi tercihler ise ayrı bir yerde, oyun kaydının dışında tutuluyor. Ayarları ilerlemeden ayırmak işe yarıyor: yeni oyun başlatmak ya da ilerlemeyi sıfırlamak, oyuncunun seçtiği dili ve ses düzeyini silmiyor.</p>
+
+<h2>Kayıt biçimi değişince: sürüm numarası ve göç</h2>
+<p>Bir oyun büyüdükçe kayıt da değişiyor. Her kaydın içinde bir sürüm numarası tutuyoruz ve eski bir kayıt bulunduğunda onu yeni biçime çeviriyoruz. LineStank'ta iki para birimli ekonomiye geçtiğimizde kayıt dördüncü sürüme çıktı. Eski kayıt ilk açılışta bir kez dönüştürülüyor: geçilmiş her bölüm bir yıldız sayılıyor, eski altın onda bir oranında madalyaya çevriliyor ve garaj geliştirmeleri yeni role taşınıyor. Eski kaydı ise silmiyoruz; yedek olarak olduğu yerde bırakıyoruz.</p>
+<p>Kafamatik'te Şifre Kasası bölümleri yeniden düzenlendiğinde eski bölüm numaralarını yenilerine eşleyen küçük bir tablo yazdık; oyuncunun yıldızları doğru bölüme gidiyor. Simyacının Dükkânı'nda büyük grimuar güncellemesiyle kayıt ikinci sürüme geçti ve birinci sürüm kayıtlar yüklenirken dönüştürülüyor. Oyunun İngilizce sürümünden önce kayıtlara Türkçe yazılmış topluluk adları da artık sabit kimliklere eşleniyor. CUPPA'da öğretici bölüm sonradan eklendi; daha önce basket atmış oyunculara öğreticiyi baştan zorla oynatmamak için onların öğreticiyi bitirmiş sayılmasını sağladık.</p>
+
+<h2>Bozuk kayda karşı önlemler</h2>
+<p>Kaydı okurken her alanı tek tek denetliyoruz. Sayılar izin verilen aralığa çekiliyor, tanımadığımız bölüm anahtarları atılıyor, eksik listeler boş olarak tamamlanıyor. LineStank'ta tanınmayan alanları ise silmek yerine koruyoruz; böylece ileride yeni bir sürümden eskisine dönen bir kayıt bilgi kaybetmiyor.</p>
+<p>LineStank her açılışta sorunsuz okunan son kaydın bir kopyasını ayırıyor. Kayıt okunamazsa bozuk hâli ayrı bir yere kaldırılıyor ve oyun sıfırdan başlamak yerine son sağlam kopyadan devam ediyor. Simyacının Dükkânı'nda kayıt önce geçici bir dosyaya yazılıyor, sonra eski dosyanın yerine konuyor; yazma sırasında uygulama kapanırsa önceki kayıt sağlam kalıyor. Kafamatik'te okunamayan bir kayıt uygulamayı çökertmiyor, boş bir kayda dönülüyor. LineStank ayrıca uygulama arka plana geçtiği anda kaydı yazıyor ve süren savaşı duraklatıyor; telefona dönen oyuncu üssünü düşmüş bulmuyor.</p>
+
+<h2>Telefon değişince ne oluyor</h2>
+<p>Hesap olmadığı için ilerlemeyi bizim taşımamız mümkün değil. Burada işletim sisteminin kendi yedeklemesine güveniyoruz: Android projelerimizde uygulama yedeklemesi açık. Oyuncunun cihaz yedeği açıksa ilerleme kendi hesabına ait yedeğe girebiliyor ve yeni telefonda geri gelebiliyor. Bu yedeği biz göremiyoruz.</p>
+<p>CUPPA ve Kafamatik'in Android sürümlerinde buna ek olarak isteğe bağlı Google Play Oyunlar bulut kaydı var. Bunu eklerken en çok uğraştığımız şey birleştirme oldu: iki cihazdaki kayıt çakıştığında rekorlarda büyük olan kazanıyor, açılan toplar ve rozetler birleşiyor, ses ve dil gibi cihaz ayarları hep yerelde kalıyor. Altın için tek bir bakiye yerine "kazanılan" ve "harcanan" toplamlarını ayrı tutuyoruz; böylece iki cihazdan birinde yapılan bir harcama birleştirmede kaybolmuyor. İlerlemeyi sıfırlayan bir oyuncunun boş kaydı da hemen buluta gönderiliyor, yoksa sonraki birleştirme eski ilerlemeyi geri getirirdi.</p>
+
+<h2>Bu tercihin bedeli</h2>
+<p>Bunun bir bedeli de var. Uygulamayı silen ve cihaz yedeği kapalı olan oyuncunun ilerlemesi geri gelmiyor; destek talebinde "kaydımı geri yükler misiniz" diye sorulduğunda elimizde bakacak bir şey yok. Bunu gizlilik sayfalarında açıkça yazmayı tercih ediyoruz. Karşılığında oyun uçakta, metroda ya da çekmeyen bir köyde aynı şekilde açılıyor ve oyuncudan hiçbir bilgi istemiyor.</p>
+
+<p>Bu süreçte öğrendiğimiz en önemli şey, kaydı ilk günden bir sürüm numarasıyla tasarlamak ve okurken hiçbir şeye güvenmemek oldu. Eski kaydı silmeden bırakmak, yazmayı tek adımlı hâle getirmek ve ayarları ilerlemeden ayırmak küçük işler ama oyuncunun haftalarca biriktirdiğini korumaya yetiyor. Yeni bir oyuna başlarken de kayıt tasarımını artık ilk yazdığımız şeylerden biri olarak ele alıyoruz. Yeni sürümleri yayımlamadan önce denemek istersen <a href="/kapali-test-rehberi/">kapalı test rehberimize</a> ve <a href="/testerkulubu/">Test Kulübü</a> sayfamıza göz atabilirsin.</p>
+</div>
+
+<div class="en">
+<p class="rehber-tarih">2026-12-11 · MiroGames team</p>
+<h1>No accounts, no servers: how our offline games keep your progress</h1>
+<p class="lead">Most of our games have no sign-in screen, no username and no server of ours behind them. That means everything a player has earned lives in a save of a few kilobytes on their phone. This post covers how we store that save, how we evolve it and what we do to keep it from breaking.</p>
+
+<h2>Why we don't ask for an account</h2>
+<p>We are a team of three. An account system means password resets, data deletion requests, server upkeep and security responsibility. For puzzle, defence or shop-running games it would give players very little in return. So in games like <a href="/Store/linestank/">LineStank</a>, <a href="/Store/alchemyshop/">Alchemist’s Shop</a> and <a href="/Store/kafamatik/">Kafamatik</a>, progress stays on the device and the games play offline. Our privacy pages say this plainly: the only thing the game sends out is a version check to the store at start-up, carrying just the app identifier and a country code. Data we never collect is data we cannot lose, leak or misuse.</p>
+
+<h2>Where the save lives on the device</h2>
+<p>In the games we write with web technology and package with Capacitor, progress is kept as a single JSON object in the app's own browser storage. In <a href="/Store/cuppa/">CUPPA</a> we went one step further: the same save is written both there and to the operating system's native preferences store. On some devices browser storage can be cleared to free space, so on launch the native copy is read and takes priority. The code also enforces an order: nothing is written to the native copy until it has been read, otherwise a freshly emptied browser storage could overwrite older progress.</p>
+<p>In Alchemist’s Shop, which we built with Unity, the save is a readable JSON file in the app's persistent data folder. Preferences such as volume, language and text size live elsewhere, outside the game save. Keeping settings apart from progress pays off: starting a new game or resetting progress doesn't wipe the player's language or volume choices.</p>
+
+<h2>When the format changes: version numbers and migration</h2>
+<p>As a game grows, its save changes too. Every save carries a version number, and when an older save turns up we convert it to the new shape. When LineStank moved to a two-currency economy, its save went to version 4. The old save is converted once on first launch: every cleared stage counts as one star, old gold becomes medals at a tenth of its value, and garage upgrades move to the new role. The old save itself is not deleted; we leave it where it was as a backup.</p>
+<p>In Kafamatik, when the Safe Cracker levels were reorganised, we wrote a small table mapping old level numbers to new ones so players' stars land on the right level. In Alchemist’s Shop the big grimoire update moved the save to version 2, and version 1 saves are converted as they load. Faction names that were stored in Turkish before the English version existed now map to fixed identifiers. In CUPPA the tutorial was added later; to avoid forcing it on people who had already scored baskets, those players count as having finished it.</p>
+
+<h2>Guarding against corrupted saves</h2>
+<p>When reading a save we check each field on its own. Numbers are clamped to their allowed range, unknown level keys are dropped, and missing lists are filled in as empty. In LineStank, unknown fields are kept rather than deleted, so a save that moves from a newer version back to an older one doesn't lose information.</p>
+<p>LineStank sets aside a copy of the last save that loaded cleanly on each launch. If the save can't be read, the broken one is moved aside and the game continues from the last good copy instead of starting over. In Alchemist’s Shop the save is first written to a temporary file and then swapped in for the old one; if the app is killed mid-write, the previous save survives. In Kafamatik an unreadable save never crashes the app; it falls back to an empty one. LineStank also writes the save the moment the app goes to the background and pauses a running battle, so a player coming back never finds their base overrun.</p>
+
+<h2>What happens when you change phones</h2>
+<p>Without accounts, we have no way to move progress ourselves. Here we rely on the operating system's own backup: app backup is enabled in our Android projects. If the player's device backup is on, their progress can be included in a backup that belongs to their own account and come back on a new phone. We cannot see that backup.</p>
+<p>The Android versions of CUPPA and Kafamatik also offer an optional Google Play Games cloud save. What took the most care was merging: when saves from two devices meet, the higher record wins, unlocked balls and badges are combined, and device settings like sound and language always stay local. For gold, instead of a single balance we keep separate "earned" and "spent" totals, so a purchase made on either device isn't lost in the merge. When a player resets their progress, the empty save is sent to the cloud right away; otherwise the next merge would bring the old progress back.</p>
+
+<h2>The cost of this choice</h2>
+<p>There is a price. A player who uninstalls the app with device backup turned off won't get their progress back, and when a support message asks us to restore a save, there is nothing on our side to look at. We prefer to say so openly on our privacy pages. In return, the game opens the same way on a plane, in the underground or in a village with no signal, and asks the player for nothing.</p>
+
+<p>The most important lesson for us has been to design the save with a version number from day one and to trust nothing when reading it. Leaving the old save in place, making the write a single step and keeping settings apart from progress are small things, yet they are enough to protect weeks of a player's effort. When we start a new game, the save design is now one of the first things we write. If you'd like to try new versions before they ship, have a look at our <a href="/kapali-test-rehberi/">closed testing guide</a> and the <a href="/testerkulubu/">Tester Club</a> page.</p>
+</div>
+{% include blog-diger.html %}

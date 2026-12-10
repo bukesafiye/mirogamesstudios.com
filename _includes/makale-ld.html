@@ -1,0 +1,43 @@
+{%- comment -%} Article + breadcrumb structured data for guides (/rehber/) and dev diary posts (/blog/). {%- endcomment -%}
+{%- assign is_rehber = false %}{% if page.url contains '/rehber/' and page.url != '/rehber/' %}{% assign is_rehber = true %}{% endif %}
+{%- assign is_blog = false %}{% if page.kind == 'blog' %}{% assign is_blog = true %}{% endif %}
+{%- if is_rehber or is_blog %}
+{%- assign ld_game = site.data.games | where: 'slug', page.theme | first %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if is_blog %}BlogPosting{% else %}Article{% endif %}",
+  "headline": {{ page.title | jsonify }},
+  {%- if page.title_en %}
+  "alternativeHeadline": {{ page.title_en | jsonify }},
+  {%- endif %}
+  "description": {{ page.description | jsonify }},
+  "inLanguage": ["tr", "en"],
+  {%- if page.tarih %}
+  "datePublished": "{{ page.tarih }}",
+  "dateModified": "{{ page.son_guncelleme | default: page.tarih }}",
+  {%- endif %}
+  {%- if page.og_image %}
+  "image": {{ page.og_image | absolute_url | jsonify }},
+  {%- endif %}
+  "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+  "author": { "@type": "Organization", "name": "MiroGames", "url": {{ '/hakkimizda/' | absolute_url | jsonify }} },
+  "publisher": { "@type": "Organization", "name": "MiroGames", "url": {{ '/' | absolute_url | jsonify }}, "logo": { "@type": "ImageObject", "url": {{ '/assets/img/apple-touch-icon.png' | absolute_url | jsonify }} } }
+  {%- if ld_game %},
+  "about": { "@type": "VideoGame", "name": {{ ld_game.name.tr | jsonify }}, "url": {{ '/Store/' | append: ld_game.slug | append: '/' | absolute_url | jsonify }} }
+  {%- endif %}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "MiroGames", "item": {{ '/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": "{% if is_blog %}Geliştirici günlüğü{% else %}Rehberler{% endif %}", "item": {{ page.back | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }} }
+  ]
+}
+</script>
+<meta property="article:published_time" content="{{ page.tarih }}">
+{%- endif %}

@@ -1,0 +1,17 @@
+---
+layout: "default"
+title: "Geliştirici günlüğü / Dev diary"
+description: "MiroGames ekibinden oyun geliştirme notları: neyi neden yaptık, neler öğrendik. — Game development notes from the MiroGames team: what we built, why, and what we learned."
+permalink: "/blog/"
+back: "/"
+back_tr: "Ana sayfa"
+back_en: "Home"
+---
+<h1><span class="tr">Geliştirici günlüğü</span><span class="en">Dev diary</span></h1>
+<p class="lead"><span class="tr">Üç kişilik ekibimizin oyunları yaparken verdiği kararlar, karşılaştığı sorunlar ve bulduğu çözümler. Teknik ama anlaşılır.</span><span class="en">The decisions our team of three made while building our games, the problems we ran into and the fixes we found. Technical, but readable.</span></p>
+{%- assign yazilar = site.pages | where: "kind", "blog" | sort: "tarih" | reverse %}
+<ul class="rehber-liste">
+{%- for r in yazilar %}
+{% include rehber-li.html r=r %}
+{%- endfor %}
+</ul>

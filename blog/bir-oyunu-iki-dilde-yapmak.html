@@ -1,0 +1,82 @@
+---
+layout: "default"
+title: "Bir oyunu iki dilde yapmak: Türkçe ve İngilizce metinlerle çalışırken öğrendiklerimiz"
+description: "Oyunlarımızdaki metin dosyalarını nasıl düzenlediğimizi, büyük İ ile küçük ı'yı, eklerin isim ve sayılara uymasını, uzunluk farklarını, yazı tiplerini ve iki dilli mağaza sayfalarını anlatıyoruz."
+title_en: "Making a game in two languages: what we learned working with Turkish and English text"
+description_en: "How we organise the text files in our games, and how we handle dotted and dotless i, suffixes on names and numbers, length differences, fonts and store pages in two languages."
+tarih: "2026-12-11"
+kind: "blog"
+back: "/blog/"
+back_tr: "Geliştirici günlüğü"
+back_en: "Dev diary"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11 · MiroGames ekibi</p>
+<h1>Bir oyunu iki dilde yapmak: Türkçe ve İngilizce metinlerle çalışırken öğrendiklerimiz</h1>
+<p class="lead">Oyunlarımızın hepsi Türkçe ve İngilizce oynanıyor. Kâğıt üzerinde basit bir iş gibi duruyor: her cümlenin bir karşılığını yaz, olsun bitsin. Pratikte Türkçenin kendine özgü kuralları, kodun her köşesine dokunan küçük kararlar istedi. Bu yazıda o kararları, kendi kodumuzdan örneklerle topladık.</p>
+
+<h2>Metinler tek yerde, anahtarlarla</h2>
+<p>İlk kuralımız şu: oyuncunun gördüğü hiçbir cümle oyun mantığının içine gömülmez. Her metnin bir anahtarı vardır ve iki dildeki karşılıkları ayrı bir sözlükte durur. <a href="/Store/kafamatik/">Kafamatik</a>'te bu sözlük tek bir dosya: içinde bir Türkçe, bir İngilizce blok var. Değişken içeren metinler düz yazı değil, küçük fonksiyonlar; örneğin "Gizli oyunlar (3)" yazısı sayıyı parametre olarak alır. Projenin kontrol betiği iki bloğu karşılaştırır: anahtarlar birebir aynı değilse ya da bir fonksiyon bir dilde iki, ötekinde üç parametre alıyorsa kontrol hata verip durur. Unity ile yaptığımız <a href="/Store/alchemyshop/">Simyacının Dükkânı</a>'nda aynı fikir C# tarafında bir anahtar → {Türkçe, İngilizce} tablosu olarak duruyor; bulunamayan anahtar oyunda anahtarın kendisi olarak görünür ve uyarı düşer, böylece eksik çeviri gözden kaçmaz.</p>
+<p>Oyun büyüdükçe tek dosya yetmedi. <a href="/Store/mahallepatronu/">Mahalle Patronu</a>'nda metinler bölümlere ayrıldı: borsa, futbol, otel, parti gibi kırktan fazla modülün her birinin kendi Türkçe, İngilizce ve sonradan eklenen Almanca dosyası var. Eksik bir anahtar olursa Almanca önce İngilizceye, o da yoksa Türkçeye düşer. Dosyalar ayrı olunca iki kişi aynı anda farklı bölümlerin metniyle uğraşabiliyor.</p>
+
+<h2>Büyük İ, küçük ı</h2>
+<p>Türkçe ile çalışan her geliştiricinin bir gün takıldığı yer: "i" harfinin büyüğü "İ", "ı" harfinin büyüğü "I". Programlama dillerinin varsayılan büyük harf çevirisi İngilizce kurallarla çalışır; "simya" kelimesini büyütürseniz noktasız "SIMYA" çıkar. Bu yüzden büyük harfle yazdığımız her yerde dili açıkça veriyoruz. Web oyunlarında <code>toLocaleUpperCase('tr')</code>, Unity tarafında ise Türk kültür ayarıyla çalışan küçük bir yardımcı kullanıyoruz; İngilizce seçiliyse dilden bağımsız çeviri devreye giriyor. Dedektif Bros'taki büyük harfli başlıklar ve düğmeler de bu yolla büyütülüyor.</p>
+<p>Ters yön de var. Mahalle Patronu'nda 81 şehir arasında arama yapılabiliyor. Oyuncu "istanbul" yazdığında "İstanbul"u bulması için arama metnini önce Türkçe kurala göre küçültüyor, sonra şapka ve noktaları silip karşılaştırıyoruz. Kafamatik'teki kelime oyununda klavyeden gelen harf de Türkçe kurala göre küçültülüyor; yoksa "I" tuşu yanlış harfe dönüşürdü.</p>
+
+<h2>Ekler: isimler ve sayılar</h2>
+<p>İngilizcede "in the Park" yazıp geçersiniz. Türkçede ek, kelimenin son sesli harfine ve son ünsüzüne bakar: Park'ta, Bahçe'de, Fırın'da. Bu sorunu üç farklı yoldan çözdük.</p>
+<p>Birincisi, eki veriye yazmak. Kafamatik'teki mantık ızgarası bilmecelerinde her yerin ve kişinin hazır çekimli hali saklı: "Park'ta", "İskele'de", "Ayşe'nin". Cümleyi kuran fonksiyon yalnızca "-ydı / -ydi" ekini seçiyor. İngilizce tarafta aynı alanda "in the Garden", "at the Bakery" gibi edatlı karşılıklar duruyor.</p>
+<p>İkincisi, kuralı koda yazmak. Mahalle Patronu'nda metin şablonunda bir değerden hemen sonra 'de/'da ya da 'den/'dan gelirse, ek değere göre yeniden hesaplanıyor. Sayılar okunuşlarına göre: 4 "dört" diye okunduğu için "Seviye 4'te", 30 "otuz" olduğu için "30'da" yazılıyor. Yardımcı fonksiyon son rakamı, onlar basamağını, yüzü, bini ve milyonu ayrı ayrı ele alıyor; saat yazılarında da "07:00"ı "yedi" gibi okuyor.</p>
+<p>Üçüncüsü, eki hiç gerektirmeyen cümle kurmak. Oyuncunun kendi yazdığı isimlere ek eklemek risklidir. Simyacının Dükkânı'nda kedinin adını oyuncu seçiyor; bu yüzden hikâye başlığı Türkçede "{isim} bir sır saklıyor" diye kuruldu, İngilizcede ise "{name}'s secret" olarak kaldı. Dedektif Bros'ta da oyuncu adları hitap olarak geçiyor: "Sıra sende, {isim}."</p>
+
+<h2>Uzunluk ve yazı tipleri</h2>
+<p>Aynı anlam iki dilde aynı genişliği tutmuyor. Bazen kısa kalan İngilizce, bazen Türkçe oluyor. LineStank'ta ana ekrandaki küçük düğme İngilizcede "Awards" diyor, açılan sayfanın başlığı ise "Achievements"; Türkçede ikisi de "Başarımlar". Seviye kısaltması Türkçede "Sv", İngilizcede "Lv". Mahalle Patronu'nda "Yatırım" sekmesi İngilizcede "Invest" oldu. Kısaltmayı her zaman metni yazarken, ekranda nasıl duracağına bakarak seçiyoruz.</p>
+<p>Yazı tipinde iş, Türkçe harflerin gerçekten var olmasıyla başlıyor. Web oyunlarında yazı tiplerini uygulamanın içine gömüyoruz ve yalnızca Latin ile genişletilmiş Latin alt kümelerini alıyoruz: ğ, ş, İ ve ı bu ikinci kümede. Unity'de yazı tipi dosyalarını önceden doldurduğumuz karakter listesinde ÇçĞğİıÖöŞşÜüÂâÎîÛû açıkça yazılı; listede olmayan harfler oyun sırasında dinamik olarak ekleniyor. Simyacının Dükkânı'nda yazı tipi dosyalarından kullanılmayan özellik tablolarını çıkarınca boyut 27 MB'tan yaklaşık 36 KB'a indi, Türkçe harfler de dinamik atlastan gelmeye devam etti.</p>
+
+<h2>Oyun terimlerini çevirmek</h2>
+<p>Kelime kelime çeviri oyun dilinde çoğu zaman işe yaramıyor. Mahalle Patronu'nun İngilizce adı "Neighboss" oldu. Oyundaki "hal" İngilizcede "Market", "mali müşavir" "accountant", "zabıta" ise "municipal police" olarak geçiyor. Kafamatik'teki oyun adlarını da karşılığıyla değil, oyuncuya aynı hissi veren adla çevirdik: Kibrit Ustası "Matchstick Master", Vezir Barışı "Queen's Peace", Mantık Izgarası "Logic Grid" oldu.</p>
+<p>Bazı içerikler hiç çevrilemiyor, yeniden yapılıyor. Kafamatik'in kelime oyununda her bölümün tahta şekli iki dilde aynı, ama kelimeler ayrı: ilk bölüm Türkçede "yeni" ve "eski", İngilizcede "tall" ve "aunt". Türkçe alfabe 29 harfle, kendi sözlüğü ve harf puanlarıyla çalışıyor.</p>
+<p>Bir de kayıt dosyası meselesi var. Simyacının Dükkânı'nı iki dile geçirirken kayıtlarda isim yerine kimlik saklamaya başladık; eski kayıtlardaki Türkçe grup adları yüklenirken kimliğe çevriliyor. Böylece dil değişince kayıt bozulmuyor.</p>
+
+<h2>Mağaza sayfaları da iki dilde</h2>
+<p>Oyunun içi kadar mağaza sayfası da çeviri istiyor. Kafamatik'in mağaza metinleri tek bir dosyada, Türkçe ve İngilizce bölümleriyle tutuluyor: ad, alt başlık, tanıtım metni, anahtar kelimeler ve açıklama. Ad Türkçede "Kafamatik: Zekâ Oyunları", İngilizcede "Kafamatik: Brain Games". İki ad da 30 karakter sınırına sığmak zorunda. Anahtar kelimeleri çevirmek yerine her dilde insanların gerçekten arayacağı kelimelerden yeniden seçiyoruz; Türkçe listede "zeka" kelimesi şapkasız duruyor, çünkü arama kutusuna çoğunlukla böyle yazılıyor. LineStank'ın tanıtım görsellerini de Türkçe ve İngilizce ayrı hazırladık.</p>
+
+<h2>Öğrendiklerimiz ve sırada ne var</h2>
+<p>En büyük ders şu: iki dil desteğini sona bırakmamak. Metinleri baştan anahtarlarla yazmak, eksik çeviriyi otomatik kontrolle yakalamak ve Türkçe kuralları birkaç küçük yardımcı fonksiyona toplamak, sonradan yapılacak düzeltmelerin çoğunu ortadan kaldırıyor. LineStank bugün on dilde, Mahalle Patronu üç dilde oynanıyor; ikisinde de bu altyapının üzerine yeni bir dil eklemek, yeni bir sözlük dosyası yazmak kadar kolaylaştı. Oyunlarımızı yayından önce denemek istersen <a href="/testerkulubu/">Tester Kulübü</a>'ne katılabilirsin.</p>
+</div>
+
+<div class="en">
+<p class="rehber-tarih">2026-12-11 · MiroGames team</p>
+<h1>Making a game in two languages: what we learned working with Turkish and English text</h1>
+<p class="lead">Every one of our games can be played in Turkish and English. On paper that sounds simple: write a counterpart for every sentence and you are done. In practice, the particular rules of Turkish asked for small decisions in every corner of the code. In this post we have collected those decisions, with examples from our own code.</p>
+
+<h2>All text in one place, behind keys</h2>
+<p>Our first rule: no sentence the player sees is buried inside game logic. Every text has a key, and its two translations live in a separate dictionary. In <a href="/Store/kafamatik/">Kafamatik</a> that dictionary is a single file with a Turkish block and an English block. Texts with values in them are small functions rather than plain strings; "Hidden games (3)", for example, takes the number as a parameter. The project's check script compares the two blocks: if the keys do not match exactly, or a function takes two parameters in one language and three in the other, the check fails and stops. In <a href="/Store/alchemyshop/">Alchemist's Shop</a>, which we built in Unity, the same idea is a key → {Turkish, English} table in C#; a missing key shows up in the game as the key itself and logs a warning, so a missing translation does not slip by.</p>
+<p>As games grew, one file was not enough. In <a href="/Store/mahallepatronu/">Neighboss</a> the text is split by area: more than forty modules, such as the stock market, football, hotels and parties, each have their own Turkish, English and, added later, German file. If a key is missing, German falls back to English, and English to Turkish. With separate files, two people can work on the text of different areas at the same time.</p>
+
+<h2>Dotted İ, dotless ı</h2>
+<p>Every developer who works with Turkish trips over this one day: the capital of "i" is "İ", and the capital of "ı" is "I". The default upper-case conversion in programming languages follows English rules, so upper-casing the Turkish word "simya" gives a dotless "SIMYA". That is why we pass the language explicitly everywhere we upper-case text. In our web games we use <code>toLocaleUpperCase('tr')</code>; on the Unity side a small helper uses the Turkish culture setting, and switches to a language-neutral conversion when English is selected. The upper-case headings and buttons in Dedektif Bros go through the same route.</p>
+<p>It works the other way too. In Neighboss you can search among 81 cities. So that typing "istanbul" finds "İstanbul", we first lower-case the search text by Turkish rules, then strip accents and dots before comparing. In Kafamatik's word game, the letter coming from the keyboard is also lower-cased by Turkish rules; otherwise the "I" key would turn into the wrong letter.</p>
+
+<h2>Suffixes: names and numbers</h2>
+<p>In English you write "in the Park" and move on. In Turkish the suffix depends on the last vowel and the last consonant of the word: Park'ta, Bahçe'de, Fırın'da. We solved this in three different ways.</p>
+<p>The first is to put the suffix in the data. In Kafamatik's logic grid puzzles, every place and person is stored in its ready-inflected form: "Park'ta", "İskele'de", "Ayşe'nin". The function that builds the sentence only has to choose between the "-ydı" and "-ydi" endings. On the English side the same field holds forms with prepositions, such as "in the Garden" and "at the Bakery".</p>
+<p>The second is to put the rule in code. In Neighboss, when a value in a text template is directly followed by 'de/'da or 'den/'dan, the suffix is recalculated for that value. Numbers follow how they are read aloud: 4 is read "dört", so it becomes "Seviye 4'te", while 30 is "otuz", so it becomes "30'da". The helper handles the last digit, the tens, hundreds, thousands and millions separately, and reads clock times like "07:00" as "yedi".</p>
+<p>The third is to write sentences that need no suffix at all. Adding suffixes to names the player typed is risky. In Alchemist's Shop the player names the cat, so the Turkish story title reads "{name} is keeping a secret", while in English it stays "{name}'s secret". In Dedektif Bros, player names appear as a form of address: "Your turn, {name}."</p>
+
+<h2>Length and fonts</h2>
+<p>The same meaning does not take the same width in both languages. Sometimes the English is shorter, sometimes the Turkish. In LineStank the small button on the home screen says "Awards" in English while the page it opens is titled "Achievements"; in Turkish both are "Başarımlar". The level abbreviation is "Sv" in Turkish and "Lv" in English. In Neighboss the "Yatırım" tab became "Invest" in English. We always pick the short form while writing the text, looking at how it will sit on screen.</p>
+<p>With fonts, the work starts with making sure the Turkish letters actually exist. In our web games we bundle the fonts inside the app and include only the Latin and Latin Extended subsets: ğ, ş, İ and ı live in the second one. In Unity, the character list we prefill into the font assets spells out ÇçĞğİıÖöŞşÜüÂâÎîÛû; any letter not on the list is added dynamically while the game runs. In Alchemist's Shop, dropping the unused feature tables from the font assets cut their size from 27 MB to about 36 KB, and the Turkish letters kept coming from the dynamic atlas.</p>
+
+<h2>Translating game terms</h2>
+<p>Word-for-word translation rarely works for game language. Mahalle Patronu's English name became "Neighboss". The game's "hal" (the wholesale produce market) is "Market" in English, "mali müşavir" is "accountant", and "zabıta" is "municipal police". We translated the game names in Kafamatik not literally, but with names that give the player the same feeling: Kibrit Ustası became "Matchstick Master", Vezir Barışı "Queen's Peace", Mantık Izgarası "Logic Grid".</p>
+<p>Some content cannot be translated at all; it has to be remade. In Kafamatik's word game, the board shape of each level is the same in both languages, but the words are different: the first level uses "yeni" and "eski" in Turkish, and "tall" and "aunt" in English. Turkish runs on a 29-letter alphabet with its own dictionary and letter values.</p>
+<p>Then there is the save file. When we moved Alchemist's Shop to two languages, we started storing ids instead of names in saves; old Turkish group names in existing saves are mapped to ids when they load. That way, switching language does not break a save.</p>
+
+<h2>Store pages in two languages too</h2>
+<p>The store page needs translating as much as the game does. Kafamatik's store texts live in one file with Turkish and English sections: name, subtitle, promotional text, keywords and description. The name is "Kafamatik: Zekâ Oyunları" in Turkish and "Kafamatik: Brain Games" in English, and both have to fit the 30-character limit. Instead of translating keywords, we choose them again in each language from the words people actually search for; in the Turkish list "zeka" is written without the circumflex, because that is how most people type it into a search box. We also made separate Turkish and English promotional graphics for LineStank.</p>
+
+<h2>What we learned and what's next</h2>
+<p>The biggest lesson: do not leave two-language support for the end. Writing text behind keys from the start, catching missing translations with an automatic check, and gathering the Turkish rules into a few small helper functions removes most of the fixes that would come later. Today LineStank is playable in ten languages and Neighboss in three; in both, adding a new language on top of this groundwork has become as easy as writing a new dictionary file. If you would like to try our games before release, you can join the <a href="/testerkulubu/">Tester Club</a>.</p>
+</div>
+{% include blog-diger.html %}
