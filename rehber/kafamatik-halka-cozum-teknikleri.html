@@ -1,0 +1,94 @@
+---
+layout: "default"
+title: "Halka bulmacası: sayıları okuyup tek halkayı çizme teknikleri"
+description: "Kafamatik'teki Halka oyununun kuralları, 0 ve 3'lerle başlayan kesin hamleler, noktaların iki çizgi kuralı ve halkayı erken kapatmama yöntemi."
+title_en: "The Loop puzzle: techniques for reading the numbers and drawing the one loop"
+description_en: "The rules of Kafamatik's Loop, the certain moves that start from 0s and 3s, the two-lines-per-dot rule, and how to avoid closing the loop too early."
+theme: "kafamatik"
+back: "/rehber/"
+back_tr: "Rehberler"
+back_en: "Guides"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Halka bulmacası: sayıları okuyup tek halkayı çizme teknikleri</h1>
+<p class="lead">Kafamatik'teki Halka oyununun kuralları, 0 ve 3'lerle başlayan kesin hamleler, noktaların iki çizgi kuralı ve halkayı erken kapatmama yöntemi.</p>
+<p>Halka'da önüne noktalardan oluşan kare bir tahta gelir. Bazı kutuların içinde 0 ile 3 arasında bir sayı yazar. Görevin, noktaları birleştirip tek parça, kapalı bir halka çizmek. Her sayı, halkanın o kutunun dört kenarından kaçını kullandığını söyler; sayı yazmayan kutular serbesttir. Bu yazıda kuralları netleştirip, tahmin etmeden ilerlemeni sağlayan kalıpları sırayla anlatıyoruz.</p>
+<h2>Kurallar ve ekrandaki işaretler</h2>
+<p>Halka tek parça olmalı ve hiçbir noktada dallanmamalı. Yani bir noktadan ya hiç çizgi geçmez ya da tam iki çizgi geçer. Üçüncü bir çizgi eklersen o nokta kırmızı halkayla işaretlenir ve oyun "Bir noktadan en fazla iki çizgi geçebilir." uyarısını verir. Halkayı kapattığın halde sayılardan biri tutmuyorsa ya da halkanın dışında başka çizgi kaldıysa "Halka kapandı ama tüm sayılar tutmuyor ya da dışarıda çizgi kaldı." yazar.</p>
+<p>Üstteki "Çizgi" sayacı kaç kenar çizdiğini, "Sayılar" sayacı kaç sayının tuttuğunu gösterir. Bir sayının kenar sayısı tutunca rengi değişir, fazla çizgi çekersen de ayrıca işaretlenir. Yalnız 0'lar özel: bir 0, ancak dört kenarının hepsine × koyduğunda tamam sayılır.</p>
+<h2>Kesin başlangıçlar: 0, 3 ve köşeler</h2>
+<ul>
+<li><b>0 yazan kutu:</b> dört kenarının hiçbirinden halka geçmez; hepsine × koy.</li>
+<li><b>0'ın yanındaki 3:</b> 3'ün 0'a bakan kenarı olamaz, demek ki kalan üç kenarı halkadır. Oyunun ilk açılıştaki rehberi de tam bu hamleyi gösterir.</li>
+<li><b>Köşedeki 1:</b> tahtanın köşe noktasından yalnızca iki kenar çıkar. Bu iki dış kenardan biri çizilirse, köşe noktası ikincisini de ister ve 1 bozulur. Bu yüzden köşedeki 1'in iki dış kenarı ×'tir.</li>
+<li><b>Köşedeki 3:</b> tersine, iki dış kenarın ikisi de çizgidir. Biri boş kalsaydı öteki köşe noktasında çıkmaza girerdi.</li>
+<li><b>Yan yana iki 3:</b> aralarındaki ortak kenar ve iki dış yandaki paralel kenarlar, yani aynı yöndeki üç kenar da halkadır. Ortak kenar boş olsaydı iki 3 kendi başına küçük bir halka kapatırdı.</li>
+</ul>
+<h2>Noktaları takip et</h2>
+<p>Sayılar kadar önemli olan, noktalardaki iki çizgi kuralıdır. Her hamleden sonra çizginin uçlarına bak:</p>
+<ul>
+<li>Bir noktadan zaten iki çizgi geçiyorsa, o noktanın kalan kenarlarına × koy.</li>
+<li>Bir noktaya tek çizgi geliyorsa ve × olmayan tek bir yol kalmışsa, çizgi oradan devam etmek zorundadır.</li>
+<li>Bir noktada × olmayan tek bir kenar kaldıysa o kenar da ×'tir, çünkü oraya giren çizgi çıkamaz.</li>
+</ul>
+<p>Bu yüzden × işaretini cömertçe kullan. Kenara her dokunuş durumu çizgi, ×, boş sırasıyla değiştirir. × koydukça noktaların seçenekleri daralır ve kesin hamleler zincirleme ortaya çıkar. Bir sayı tamamlandığında kalan kenarlarına × koymak, bir sonraki adımı çoğu zaman kendiliğinden gösterir.</p>
+<h2>Halkayı erken kapatma</h2>
+<p>Tek halka kuralı, ilerleyen bölümlerde en güçlü aracın olur. Elinde iki ayrı çizgi parçası varsa ve bir parçanın iki ucu yan yana gelmişse, o iki ucu birleştiren kenar ancak halkanın son kenarıysa çizilebilir. Tahtada başka çizgi ya da tutmayan sayı kaldıysa o kenara × koy. Aynı mantıkla, bir sayıyı tamamlamanın tek yolu küçük bir kapalı halka oluşturuyorsa o yol yanlıştır.</p>
+<p>Her bölümün tek bir doğru halkası vardır. Bu yüzden iki seçenek arasında kaldığında birini dene ve sonuna kadar götür; bir sayı bozuluyorsa ya da nokta dallanıyorsa doğru olan öteki seçenektir. Yanlış dalı geri alma düğmesiyle adım adım silebilirsin.</p>
+<h2>Bölümler, çizim ve ipucu</h2>
+<p>Yirmi bölüm küçükten büyüğe ilerler: ilk üçü 4×4, sonraki üçü 5×5, ardından dört 6×6 ve dört 7×7 tahta gelir; son altı bölüm 8×8'dir ve çoğu Uzman zorluğundadır. Büyüdükçe sayılar seyrekleşir, kesin başlangıçlar azalır; noktaları takip etmek ve halka kuralı daha çok iş görür.</p>
+<p>Kenarlara tek tek dokunmak yerine noktadan noktaya parmağını sürükleyerek de çizebilirsin. Sürüklemeye zaten çizili bir kenardan başlarsan aynı hareket çizgileri siler. İpucu önce yanlışını düzeltir: halkaya ait olmayan bir çizgiyi × yapar ya da halkaya ait bir ×'i çizgiye çevirir. Yanlış yoksa eksik bir kenarı, tercihen senin çizgini devam ettirecek yerde çizer ve satır, kutu ve kenar adıyla söyler. İpucuyla gelen kenar kilitlenir, sonradan değişmez. Halka'da bitirilen her bölüm üç yıldız değerindedir, ipucu kullanınca bu sınır düşer. İpuçlarının yıldıza etkisini <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Köprüler rehberinde</a> ayrıntılı anlattık; kural Halka'da da aynıdır.</p>
+<h2>Kısa özet</h2>
+<ul>
+<li>0'ların dört kenarına × koy, 0'a komşu 3'lerin kalan üç kenarını çiz.</li>
+<li>Köşedeki 1'in dış kenarları ×, köşedeki 3'ün dış kenarları çizgidir.</li>
+<li>Yan yana iki 3'te aynı yöndeki üç kenar da halkadır.</li>
+<li>Her noktadan ya sıfır ya iki çizgi geçer; uçları sürekli kontrol et.</li>
+<li>Halkayı erkenden kapatacak kenara × koy.</li>
+</ul>
+
+<p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>The Loop puzzle: techniques for reading the numbers and drawing the one loop</h1>
+<p class="lead">The rules of Kafamatik's Loop, the certain moves that start from 0s and 3s, the two-lines-per-dot rule, and how to avoid closing the loop too early.</p>
+<p>In Loop you get a square board of dots. Some boxes have a number from 0 to 3 inside. Your task is to join the dots into one single, closed loop. Each number tells you how many of that box's four sides the loop uses; boxes without a number are free. In this guide we pin down the rules and then walk through the patterns that let you make progress without guessing.</p>
+<h2>The rules and the signs on screen</h2>
+<p>The loop must be in one piece and must never branch. In other words, a dot has either no lines or exactly two lines passing through it. If you add a third line, that dot gets a red ring and the game warns you: "At most two lines can meet at a dot." If you close the loop while a number doesn't fit, or while other lines are left outside it, you'll see "The loop is closed, but some numbers do not fit or lines are left outside."</p>
+<p>The "Lines" counter at the top shows how many edges you've drawn, and the "Numbers" counter shows how many numbers fit. A number changes colour once its count is right, and it's marked differently if you draw too many lines around it. Only 0s are special: a 0 counts as done only once all four of its sides are marked with ×.</p>
+<h2>Certain starts: 0s, 3s and corners</h2>
+<ul>
+<li><b>A box with 0:</b> the loop uses none of its four sides; put × on all of them.</li>
+<li><b>A 3 next to a 0:</b> the 3's side facing the 0 can't be used, so its other three sides are the loop. The guide the game shows on first launch demonstrates exactly this move.</li>
+<li><b>A 1 in a corner:</b> only two edges leave the board's corner dot. If one of those two outer edges were drawn, the corner dot would need the other one too, and the 1 would break. So both outer sides of a corner 1 are ×.</li>
+<li><b>A 3 in a corner:</b> the opposite holds; both outer sides are lines. If one were empty, the other would hit a dead end at the corner dot.</li>
+<li><b>Two 3s side by side:</b> the side they share and the two parallel sides on the outside, that is all three edges running in the same direction, are the loop. If the shared side were empty, the two 3s would close a small loop of their own.</li>
+</ul>
+<h2>Follow the dots</h2>
+<p>The two-lines rule at the dots matters as much as the numbers. After every move, look at the ends of your lines:</p>
+<ul>
+<li>If two lines already pass through a dot, put × on that dot's remaining edges.</li>
+<li>If one line reaches a dot and only one way without a × is left, the line has to continue that way.</li>
+<li>If a dot has only one edge left without a ×, that edge is × too, because a line going in could never come out.</li>
+</ul>
+<p>That's why you should use × generously. Each tap on an edge cycles it through line, ×, empty. The more × marks you place, the fewer options the dots have, and certain moves appear in a chain. When a number is complete, putting × on its remaining sides often shows you the next step on its own.</p>
+<h2>Don't close the loop early</h2>
+<p>In the later levels, the one-loop rule becomes your strongest tool. If you have separate pieces of line and the two ends of one piece sit next to each other, the edge joining those ends can only be drawn if it is the very last edge of the loop. If any other line or any unmet number is left on the board, put × on that edge. By the same logic, if the only way to complete a number would form a small closed loop, that way is wrong.</p>
+<p>Every level has exactly one correct loop. So when you're stuck between two options, try one and follow it through; if a number breaks or a dot branches, the other option is the right one. You can remove the wrong branch step by step with the Undo button.</p>
+<h2>Levels, drawing and hints</h2>
+<p>The twenty levels grow from small to large: the first three are 4×4, the next three 5×5, then come four 6×6 and four 7×7 boards; the last six levels are 8×8 and most of them are Expert. As the board grows, the numbers get sparser and the certain starts fewer, so following the dots and the loop rule do more of the work.</p>
+<p>Instead of tapping edges one by one, you can also drag your finger from dot to dot. If you start the drag on an edge that is already a line, the same movement erases lines instead. A hint first fixes a mistake: it turns a line that isn't part of the loop into a ×, or turns a × that belongs to the loop into a line. If there's no mistake, it draws one missing edge, preferably where it continues a line of yours, and names it by row, box and side. A hinted edge is locked and can't be changed afterwards. Every finished Loop level is worth three stars, and using hints lowers that cap. We explained how hints affect stars in detail in the <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Bridges guide</a>; the rule is the same in Loop.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>Put × on all four sides of a 0, and draw the other three sides of a 3 next to it.</li>
+<li>A corner 1's outer sides are ×; a corner 3's outer sides are lines.</li>
+<li>With two 3s side by side, all three edges running the same way are the loop.</li>
+<li>Every dot has zero or two lines; keep checking the ends.</li>
+<li>Put × on any edge that would close the loop too early.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
+{% include rehber-diger.html %}

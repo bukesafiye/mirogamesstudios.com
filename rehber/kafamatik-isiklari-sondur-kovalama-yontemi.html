@@ -1,0 +1,82 @@
+---
+layout: "default"
+title: "Işıkları Söndür: ışık kovalama yöntemi ve en az hamle"
+description: "Lambaları satır satır aşağı süren kovalama yöntemi, üst satır tabloları ve çapraz panoların iki ayrı bulmacaya bölünmesiyle panoyu en kısa yoldan söndürme."
+title_en: "Lights Out: the light-chasing method and the fewest moves"
+description_en: "Switching the panel off the shortest way with the chasing method that pushes lamps down row by row, top-row tables, and splitting diagonal panels into two separate puzzles."
+theme: "kafamatik"
+back: "/rehber/"
+back_tr: "Rehberler"
+back_en: "Guides"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Işıkları Söndür: ışık kovalama yöntemi ve en az hamle</h1>
+<p class="lead">Lambaları satır satır aşağı süren kovalama yöntemi, üst satır tabloları ve çapraz panoların iki ayrı bulmacaya bölünmesiyle panoyu en kısa yoldan söndürme.</p>
+<p>Kafamatik'teki Işıkları Söndür'de önünde lambalardan oluşan kare bir pano var; bazıları yanıyor. Bir lambaya dokunduğunda o lamba ve üst, alt, sağ, sol komşuları birlikte açılıp kapanır. Kenardaki lambanın komşusu daha azdır. Amaç bütün lambaları söndürmek. 20 bölüm 3×3 panoyla başlar, 6×6'ya kadar büyür. Üstteki "En az" etiketi panonun kaç hamlede söndürülebileceğini, "Yanan" etiketi kaç lambanın hâlâ yandığını gösterir.</p>
+<h2>İki temel gerçek</h2>
+<p>Bütün yöntemler şu iki gözleme dayanır. Birincisi, dokunuşların sırası önemli değildir: aynı lambalara hangi sırayla basarsan bas, sonuç aynı pano olur. İkincisi, aynı lambaya iki kez basmak hiç basmamakla aynıdır. Bu yüzden en kısa çözümde her lambaya en fazla bir kez basılır. Yanlışlıkla bastığın bir lambaya yeniden basmak o hamleyi geri alır, ama hamle sayacına iki hamle yazar.</p>
+<p>Bu oyundaki her bölüm, sönük bir panoda "En az" sayısı kadar farklı lambaya basılarak kurulmuştur. Panoda artı biçiminde beş lambalık bir yanan küme görürsen, ortasına basmak büyük olasılıkla doğru bir adımdır. İlk bölümlerde bu iz sürme tek başına yeter.</p>
+<h2>Kovalama yöntemi</h2>
+<p>Büyük panolarda göz kararı yerine sistemli bir yol işe yarar. En üst satırdan başla: bu satırda yanan her lambanın hemen altındaki lambaya bas. Alttaki basış üstteki lambayı söndürür ve o satırı bir daha bozmaz. Sonra ikinci satıra geç ve aynısını yap. Son satıra vardığında üstteki bütün satırlar sönük olur; yanan lambalar yalnızca en alt satırda kalır.</p>
+<p>4×4 panolarda bu oyunun bölümleri kovalamayla tek seferde söner. Başka boyutlarda en alt satırda birkaç lamba kalabilir. O zaman en alt satırdaki deseni not et, baştan başla düğmesine bas, aşağıdaki tablodan bulduğun üst satır lambalarına bas ve kovalamayı yeniden yap. İkinci tur panoyu söndürür.</p>
+<h2>Üst satır tabloları</h2>
+<p>Satırları yukarıdan, sütunları soldan say. Tablolar, kovalamadan sonra en alt satırda kalan desene göre en üst satırda hangi lambalara basacağını söyler. Bunlar normal panolar içindir, çapraz panolarda geçerli değildir.</p>
+<ul>
+<li><b>3×3, tek lamba:</b> altta sol lamba kaldıysa üstte 1. ve 2.; orta kaldıysa üçüne birden; sağ kaldıysa 2. ve 3. lambaya bas.</li>
+<li><b>6×6, tek lamba:</b> altta 1. kaldıysa üstte 1. ve 3.; 2. için 4.; 3. için 1. ve 5.; 4. için 2. ve 6.; 5. için 3.; 6. için 4. ve 6. lamba.</li>
+<li><b>Birden çok lamba kaldıysa</b> (3×3 ve 6×6): her biri için listeyi yaz; iki kez çıkan lambayı sil, tek kez çıkanlara bas. Bu, aynı lambaya iki kez basmanın etkisiz olmasının sonucudur.</li>
+<li><b>5×5:</b> altta 1. ve 5. kaldıysa üstte 1. ve 2.; 2. ve 4. için 1. ve 4.; 1., 2. ve 3. için 2.; 2., 3. ve 5. için 1.; 1., 3. ve 4. için 5.; 1., 2., 4. ve 5. için 3.; 3., 4. ve 5. için 4. lamba. 5×5'te başka desen kalmaz.</li>
+</ul>
+<p>3×3 ve 6×6 panoların tek bir çözümü vardır; bu yüzden ikinci turu hiç sapmadan yaparsan tam "En az" sayısı kadar hamle yaparsın. Bu oyunun 5×5 bölümlerinde de tablodaki seçenek en kısa yolu verir. İlk tur hamleleri sayılmaz, çünkü baştan başlamak hamle sayacını sıfırlar.</p>
+<h2>Çapraz panolar</h2>
+<p>Üç bölümde dokunduğun lamba ve çaprazdaki dört komşusu değişir. Bu panoları satranç tahtası gibi iki renge ayırdığını düşün: çapraz komşular hep aynı renktedir. Yani açık renkli karelere basmak koyu karelere hiç dokunmaz. Pano aslında iki ayrı, daha küçük bulmacadır; önce birini, sonra ötekini bitir. Kovalama burada düz panodaki kadar temiz işlemez, çünkü çapraz basış aynı satırda iki lamba birden değiştirir; iki rengi ayrı ayrı düşünmek daha hızlı sonuç verir.</p>
+<h2>Yıldızlar ve ipucu</h2>
+<p>"En az" sayısında bitirirsen üç, üç hamle fazlasına kadar iki, daha fazlasında bir yıldız alırsın. İpucu, o anki panodan en kısa çözümün lambalarından birini parlatır ama senin yerine basmaz. Her bölümde üç ücretsiz ipucu hakkın var; ipucunun yıldızlara etkisi bütün Kafamatik bulmacalarında aynıdır, ayrıntısı <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Köprüler rehberinde</a>.</p>
+<h2>Kısa özet</h2>
+<ul>
+<li>Sıra önemsiz, aynı lambaya iki basış etkisiz.</li>
+<li>Artı biçimli yanan kümelerin ortası çoğu zaman doğru basıştır.</li>
+<li>Kovala: yanan her lambanın altına bas, sorunu en alt satıra it.</li>
+<li>Kalan desene göre üst satıra bas, baştan başla ve yeniden kovala.</li>
+<li>Çapraz panoyu iki renkli iki ayrı bulmaca gibi çöz.</li>
+</ul>
+
+<p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Lights Out: the light-chasing method and the fewest moves</h1>
+<p class="lead">Switching the panel off the shortest way with the chasing method that pushes lamps down row by row, top-row tables, and splitting diagonal panels into two separate puzzles.</p>
+<p>In Kafamatik's Lights Out you face a square panel of lamps, some of them on. When you tap a lamp, it and its neighbours above, below, left and right flip together. A lamp on the edge has fewer neighbours. The goal is to switch every lamp off. The 20 levels start with a 3×3 panel and grow to 6×6. The "Best" tag at the top shows how many moves the panel can be cleared in, and the "Lit" tag shows how many lamps are still on.</p>
+<h2>Two basic facts</h2>
+<p>Every method rests on two observations. First, the order of your taps doesn't matter: press the same lamps in any order and you end up with the same panel. Second, pressing the same lamp twice is the same as not pressing it at all. So in the shortest solution each lamp is pressed at most once. Pressing a lamp you hit by mistake again undoes that move, but the move counter records two moves.</p>
+<p>Every level in this game was built by pressing as many different lamps as the "Best" number on a dark panel. If you see a lit cluster of five lamps in a plus shape, pressing its centre is very likely a correct step. In the first levels this kind of tracking is enough on its own.</p>
+<h2>The chasing method</h2>
+<p>On larger panels a systematic approach beats guessing. Start with the top row: for each lit lamp in it, press the lamp directly below. The press below switches the upper lamp off and never disturbs that row again. Then move to the second row and do the same. When you reach the last row, every row above is dark; lit lamps remain only in the bottom row.</p>
+<p>In this game's 4×4 levels, chasing clears the panel in one go. On other sizes a few lamps may remain in the bottom row. Then note the pattern in the bottom row, press the start over button, press the top-row lamps you find in the table below, and chase again. The second pass clears the panel.</p>
+<h2>Top-row tables</h2>
+<p>Count rows from the top and columns from the left. The tables tell you which lamps to press in the top row, based on the pattern left in the bottom row after chasing. They are for normal panels and don't apply to diagonal ones.</p>
+<ul>
+<li><b>3×3, single lamp:</b> if the left lamp is left at the bottom, press the 1st and 2nd at the top; for the middle, all three; for the right, the 2nd and 3rd.</li>
+<li><b>6×6, single lamp:</b> if the 1st is left at the bottom, press the 1st and 3rd at the top; for the 2nd, the 4th; for the 3rd, the 1st and 5th; for the 4th, the 2nd and 6th; for the 5th, the 3rd; for the 6th, the 4th and 6th.</li>
+<li><b>If several lamps are left</b> (3×3 and 6×6): write down the list for each one; cross out any lamp that appears twice and press the ones that appear once. This follows from pressing the same lamp twice having no effect.</li>
+<li><b>5×5:</b> if the 1st and 5th are left at the bottom, press the 1st and 2nd at the top; for the 2nd and 4th, the 1st and 4th; for the 1st, 2nd and 3rd, the 2nd; for the 2nd, 3rd and 5th, the 1st; for the 1st, 3rd and 4th, the 5th; for the 1st, 2nd, 4th and 5th, the 3rd; for the 3rd, 4th and 5th, the 4th. No other pattern can be left on 5×5.</li>
+</ul>
+<p>3×3 and 6×6 panels have only one solution, so if you make the second pass without straying, you use exactly the "Best" number of moves. In this game's 5×5 levels the option in the table also gives the shortest way. The moves of the first pass don't count, because starting over resets the move counter.</p>
+<h2>Diagonal panels</h2>
+<p>In three levels the lamp you tap and its four diagonal neighbours flip. Imagine colouring these panels in two colours like a chessboard: diagonal neighbours are always the same colour. So pressing light squares never touches dark ones. The panel is really two separate, smaller puzzles; finish one, then the other. Chasing doesn't work as cleanly here as on a normal panel, because a diagonal press changes two lamps in the same row; thinking about the two colours separately gets you there faster.</p>
+<h2>Stars and hints</h2>
+<p>Finish in the "Best" number of moves for three stars, up to three moves more for two, and anything beyond that for one. A hint makes one lamp of the shortest solution from the current panel glow, but doesn't press it for you. You get three free hints per level; the effect of hints on stars is the same in every Kafamatik puzzle, with the details in the <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Bridges guide</a>.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>Order doesn't matter, and two presses on the same lamp cancel out.</li>
+<li>The centre of a plus-shaped lit cluster is often the right press.</li>
+<li>Chase: press below every lit lamp and push the problem to the bottom row.</li>
+<li>Press the top row according to the leftover pattern, start over and chase again.</li>
+<li>Solve a diagonal panel as two separate puzzles, one per colour.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
+{% include rehber-diger.html %}

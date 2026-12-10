@@ -1,0 +1,82 @@
+---
+layout: "default"
+title: "Kelime Kavşağı: Istaka ve Takas modlarında az taşla, az takasla çözmek"
+description: "Kesişen gizli kelimeleri bulurken renkleri doğru okumanın, taş harcamamanın ve takasları en kısa yoldan yapmanın yolları."
+title_en: "Word Crossing: solving the Rack and Swap modes with few tiles and few swaps"
+description_en: "How to read the colours correctly, avoid wasting tiles and make your swaps by the shortest route while finding the hidden crossing words."
+theme: "kafamatik"
+back: "/rehber/"
+back_tr: "Rehberler"
+back_en: "Guides"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Kelime Kavşağı: Istaka ve Takas modlarında az taşla, az takasla çözmek</h1>
+<p class="lead">Kesişen gizli kelimeleri bulurken renkleri doğru okumanın, taş harcamamanın ve takasları en kısa yoldan yapmanın yolları.</p>
+<p>Kelime Kavşağı'nda tahtada birbirini kesen gizli kelimeler vardır. Aynı tahtalar iki ayrı modda oynanır: Istaka'da kelimeleri harf taşlarınla tahmin ederek bulursun, Takas'ta ise bütün harfler zaten tahtadadır ama karışıktır. İki modun da onar bölümü var. Tahtalar iki kelimelik basit kavşaklarla başlar ve üç yatay, üç dikey kelimenin örüldüğü altı kelimelik kafeslere kadar büyür. İlk Istaka bölümü dört harfli kelimelerle oynanır, sonrakilerin hepsi beş harflidir.</p>
+<h2>Istaka'da renkler ne anlatır?</h2>
+<p>Istaka'da her seferinde tek kelime açıktır; çerçeveli kareler şu anki kelimedir. Taşlara dokunarak boş kareleri doldurur ve "Tahmin et"e basarsın. Tahminin sözlükte olan bir kelime olması gerekir ama cevap olması gerekmez. Sözlükte olmayan bir kelime sayılmaz ve taşların harcanmaz. Sayılan her tahminde:</p>
+<ul>
+<li><b>Yeşil</b> harf doğru yerdedir ve kareye kilitlenir. O kare başka bir kelimeyle kesişiyorsa harf orada da hazır bekler.</li>
+<li><b>Sarı</b> harf kelimede var ama başka yerde. Bu taş ıstakana geri döner.</li>
+<li><b>Gri</b> harf bu kelimede yok ve taşı harcanır. Istakada aynı harften kalan taşlar bu kelime için soluk görünür.</li>
+</ul>
+<p>Aynı harfi iki kez kullanırsan renkler kelimedeki adede göre dağılır: kelimede o harften bir tane varsa yalnız biri yeşil ya da sarı olur, öteki gri kalır.</p>
+<h2>Yıldızlar taş sayısına bağlı</h2>
+<p>Istaka'da yıldızı, tahtanın tamamı için harcadığın taş sayısı belirler. Yeşil ve gri taşlar harcanmış sayılır, sarılar sayılmaz. Tahtadaki her kare için bir taş zaten gerekir, buna "en az" sayı denir. Görev satırında yazdığı gibi bu sayının beş fazlasına kadar üç, on iki fazlasına kadar iki yıldız alırsın. Yani üç yıldızın asıl şartı, bütün tahta boyunca en fazla beş gri taş harcamaktır. "Değiştir" düğmesi ıstakadaki bütün taşları torbaya atıp yenilerini çeker ve iki taş sayılır.</p>
+<p>Buradan iki pratik sonuç çıkar. Birincisi, sarı bedavadır: emin olmadığın ama kelimede olma ihtimali yüksek harfleri tahmine koymaktan çekinme. İkincisi, gri pahalıdır: tahmin kelimesini seçerken zaten griye düşmüş harflerden ve nadir harflerden kaçın.</p>
+<p>Bir de şunu bil: torbada taş olduğu sürece oyun, ıstakandaki taşların açık kelimeyi kurmaya yetmesini sağlar. Gerekirse cevabın eksik harflerini torbadan öne çeker. Bu yüzden ıstakaya bakıp "bu taşlarla, yeşilleri de koruyarak hangi kelime kurulur?" diye düşünmek çoğu zaman cevabı daraltır. Torba bitince bu destek de biter.</p>
+<h2>Kesişimleri kullan</h2>
+<p>Kelimeler sırayla açılır ve her yeni kelime, çözdüğün kelimelerle en az bir kareyi paylaşır. Kesişim karesindeki harf bedavaya gelir ve yeni kelimenin bir harfini baştan bilirsin. Bir kelimeyi bitirince kazandığın puan mesajda görünür; puan, harflerin değerinden ve tahtadaki çarpan karelerden gelir. H² harfin puanını iki, K³ bütün kelimenin puanını üç katına çıkarır. Zor ve Uzman Istaka bölümlerinde torbada bir joker taş vardır: istediğin harf olur ama 0 puan sayılır. Tahta bitince torbada kalan her taş iki puan ekler. Puan yıldızı etkilemez, yalnızca bölümdeki rekorunu belirler.</p>
+<h2>Takas'ta en kısa yol</h2>
+<p>Takas'ta harfler tahtadadır ama karışıktır. Bir harfi ötekinin üstüne sürükler ya da iki harfe sırayla dokunursun. Yeşil harf yerindedir ve yerinden oynatılamaz. Sarı harf yanlış yerdedir; dikkat et, sarı yalnızca harfin tahtada başka bir kareye ait olduğunu söyler, aynı kelimenin içinde olduğunu değil.</p>
+<p>Üstte iki sayı görürsün: "Takas" kalan hakkını, "En az" ise tahtayı çözmek için gereken en düşük takas sayısını gösterir. "En az" sayısının bir fazlasına kadar üç, üç fazlasına kadar iki yıldız alırsın. En kısa yolun anahtarı şudur: iki harf birbirinin yerinde duruyorsa tek takas ikisini birden düzeltir. Önce bu çiftleri bul. Çift kalmayınca her takasın en az bir harfi yerine oturtmasına dikkat et; hiçbir harfi düzeltmeyen takas, hakkını boşa harcar. Kelimeleri tahmin ederken iki kelimenin kesiştiği karelerden başla, çünkü oradaki harf iki kelimeye birden uymalıdır.</p>
+<h2>İpucu ve takılma</h2>
+<p>Istaka'da ipucu, açık kelimenin ilk boş karesini taş harcatmadan yeşile çevirir. Istakadaki taşlar açık kelimeyi kurmaya yetmiyorsa ve torba bitmiş ya da taşlarla sözlükteki hiçbir kelime kurulamıyorsa, ipucu bunun yerine ıstakana taş ekler. Takas'ta ipucu senin yerine doğru bir takas yapar ve bu takas sayacından düşmez. Takas hakkın bittiyse ipucu üç takas ekler. Ücretsiz ipucun kalmadan bu duruma düşersen bölüm biter. İpucunun yıldız sınırına etkisi diğer oyunlarla aynıdır; ayrıntıyı <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Köprüler rehberinde</a> bulabilirsin.</p>
+<h2>Kısa özet</h2>
+<ul>
+<li>Istaka'da sarı taş geri döner, gri taş harcanır; üç yıldız için en fazla beş gri taşın var.</li>
+<li>Sözlükte olmayan tahmin taş götürmez; denemekten korkma.</li>
+<li>Torba bitmeden ıstakadaki taşlar her zaman açık kelimeyi kurmaya yeter.</li>
+<li>Takas'ta önce birbirinin yerinde duran harf çiftlerini düzelt.</li>
+<li>Kesişim kareleri iki kelimeye birden uyar; çözüme oradan başla.</li>
+</ul>
+
+<p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Word Crossing: solving the Rack and Swap modes with few tiles and few swaps</h1>
+<p class="lead">How to read the colours correctly, avoid wasting tiles and make your swaps by the shortest route while finding the hidden crossing words.</p>
+<p>In Word Crossing the board holds hidden words that cross each other. The same boards are played in two separate modes: in Rack you find the words by guessing with your letter tiles, while in Swap every letter is already on the board but mixed up. Each mode has ten levels. The boards start with simple two-word crossings and grow into six-word lattices where three across words and three down words interlock. The first Rack level is played with four-letter words; all the later ones use five letters.</p>
+<h2>What do the colours tell you in Rack?</h2>
+<p>In Rack only one word is open at a time; the framed squares are the current word. You tap tiles to fill the empty squares and press "Guess". Your guess has to be a word in the word list, but it doesn't have to be the answer. A word that isn't in the list doesn't count, and no tiles are spent. On every guess that counts:</p>
+<ul>
+<li>A <b>green</b> letter is in the right place and locks into its square. If that square crosses another word, the letter is waiting there too.</li>
+<li>A <b>yellow</b> letter is in the word but somewhere else. That tile returns to your rack.</li>
+<li>A <b>grey</b> letter isn't in this word, and its tile is spent. Any tiles of the same letter left on your rack are dimmed for this word.</li>
+</ul>
+<p>If you use the same letter twice, the colours follow how many times it appears in the word: if the word has only one, just one of your copies turns green or yellow and the other stays grey.</p>
+<h2>Stars depend on the tiles you spend</h2>
+<p>In Rack your stars depend on how many tiles you spend over the whole board. Green and grey tiles count as spent; yellow ones don't. Every square on the board needs one tile anyway, and that number is the "fewest". As the task line says, you get three stars up to five tiles over that number and two stars up to twelve over. So the real condition for three stars is spending no more than five grey tiles across the whole board. The "Swap" button puts every tile on your rack back into the bag, draws new ones, and counts as two tiles.</p>
+<p>Two practical points follow from this. First, yellow is free: don't hesitate to put letters in a guess that you're not sure about but that are likely to be in the word. Second, grey is costly: when picking a guess word, avoid letters that have already turned grey and rare letters.</p>
+<p>Also know this: as long as there are tiles in the bag, the game makes sure the tiles on your rack are enough to build the open word. If needed, it pulls the answer's missing letters forward from the bag. So looking at your rack and asking "which word can these tiles build, keeping the greens?" often narrows the answer down. Once the bag is empty, that support ends.</p>
+<h2>Use the crossings</h2>
+<p>The words open in order, and each new word shares at least one square with words you've already solved. The letter on a crossing square comes for free, so you know one letter of the new word from the start. When you finish a word, the points you earned show in the message; points come from the letter values and the multiplier squares on the board. DL doubles a letter's points and TW triples the whole word's points. In the Hard and Expert Rack levels there's one joker tile in the bag: it can be any letter but scores 0. When the board is done, every tile left in the bag adds two points. Points don't affect stars; they only set your best score for the level.</p>
+<h2>The shortest route in Swap</h2>
+<p>In Swap the letters are on the board but mixed up. You drag one letter onto another, or tap two letters in turn. A green letter is in place and can't be moved. A yellow letter is in the wrong place; be careful, yellow only tells you the letter belongs on another square of the board, not that it belongs in the same word.</p>
+<p>You'll see two numbers at the top: "Swaps" shows how many you have left, and "Fewest" shows the lowest number of swaps that solves the board. You get three stars up to one swap over "Fewest" and two stars up to three over. The key to the shortest route is this: if two letters are each sitting in the other's place, one swap fixes both at once. Find these pairs first. When no pairs are left, make sure every swap puts at least one letter in place; a swap that fixes no letter wastes a move. When working out the words, start from the squares where two words cross, because the letter there has to fit both words.</p>
+<h2>Hints and getting stuck</h2>
+<p>In Rack, a hint turns the first empty square of the open word green without spending a tile. If the tiles on your rack can't build the open word, and either the bag is empty or no word in the list can be built from them, the hint adds tiles to your rack instead. In Swap, a hint makes a correct swap for you, and that swap isn't taken off your counter. If you're out of swaps, the hint adds three swaps. If you get stuck like this with no free hints left, the level ends. Hints cap your stars the same way as in the other games; you'll find the details in the <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Bridges guide</a>.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>In Rack, yellow tiles come back and grey tiles are spent; for three stars you can afford at most five grey tiles.</li>
+<li>A guess that isn't in the word list costs no tiles; don't be afraid to try.</li>
+<li>While the bag lasts, the tiles on your rack can always build the open word.</li>
+<li>In Swap, first fix the pairs of letters sitting in each other's place.</li>
+<li>Crossing squares must fit two words at once; start solving from there.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
+{% include rehber-diger.html %}

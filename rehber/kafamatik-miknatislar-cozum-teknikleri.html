@@ -1,0 +1,78 @@
+---
+layout: "default"
+title: "Mıknatıslar: kenar sayılarından kutupları bulmanın teknikleri"
+description: "Artı ve eksi sayılarını parçaların yönüyle birlikte okuyup boş parçaları, dolu satırları ve gizli sayıları tahmin etmeden çözmenin yolları."
+title_en: "Magnets: techniques for finding the poles from the edge numbers"
+description_en: "How to read the plus and minus numbers together with the direction of each piece, and work out empty pieces, full rows and hidden numbers without guessing."
+theme: "kafamatik"
+back: "/rehber/"
+back_tr: "Rehberler"
+back_en: "Guides"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Mıknatıslar: kenar sayılarından kutupları bulmanın teknikleri</h1>
+<p class="lead">Artı ve eksi sayılarını parçaların yönüyle birlikte okuyup boş parçaları, dolu satırları ve gizli sayıları tahmin etmeden çözmenin yolları.</p>
+<p>Kafamatik'teki Mıknatıslar'da tahta, ikişer karelik yatay ve dikey parçalara bölünmüştür. Her parça ya bir mıknatıstır, yani bir ucu artı öbür ucu eksidir, ya da boştur. Kenarlardaki sayılar her satırda ve sütunda kaç artı ve kaç eksi olduğunu söyler. 20 bölüm 4×4 tahtayla başlar, Uzman bölümlerinde 8×8'e çıkar.</p>
+<h2>Kurallar ve dokunuş sırası</h2>
+<p>Üst ve soldaki sayılar o sütundaki ya da satırdaki artıları, alt ve sağdakiler eksileri sayar. Aynı kutuplar yan yana gelemez: bir artının üstünde, altında, sağında ve solunda başka bir artı olamaz. Bu kural parçaların sınırını tanımaz; komşu iki parçanın değen uçları da farklı olmalıdır. Çapraz komşuluk sayılmaz.</p>
+<p>Bir parçaya her dokunuşta durum şu sırayla değişir: boş, artısı solda ya da üstte olan mıknatıs, ters çevrilmiş mıknatıs, × ve yeniden boş. Bir sayı tuttuğunda yeşile döner; aşılınca ya da satırdaki bütün parçalar belirlendiği halde eksik kalınca kırmızı olur. Aynı kutuplar değerse üstte "Kutuplar çakışıyor!" uyarısı çıkar. Boş kalması gereken parçalara × koymak zorunlu değildir, ama koyarsan eksik kalan sayılar kırmızıyla belli olur.</p>
+<h2>Sıfırlar ve parçanın yönü</h2>
+<p>İşe sıfırlardan başla. Bir satırın hem artı hem eksi sayısı 0 ise o satıra değen her parça boştur; satırdan geçen dikey parçalar da dahil.</p>
+<p>Daha az bilinen ipucu parçanın yönündedir. Yatay bir mıknatıs, bulunduğu satıra bir artı ve bir eksi birden verir. Dikey bir mıknatıs ise bulunduğu sütuna bir artı ve bir eksi verir. Bundan iki sonuç çıkar:</p>
+<ul>
+<li>Bir satırın artı sayısı 0 ise o satırdaki bütün yatay parçalar boştur; satırdaki eksiler yalnızca dikey parçalardan gelir. Eksi sayısı 0 olan satır için de aynısı geçerlidir.</li>
+<li>Bir satırda artı ile eksi sayısı farklıysa aradaki fark yalnızca o satırdan geçen dikey parçalardan doğar. Fark 2 ise en az iki dikey parça artısını bu satıra vermelidir. Sütunlarda aynı düşünceyi yatay parçalar için kullan.</li>
+</ul>
+<h2>Dolu satırlar ve komşuluk zinciri</h2>
+<p>Artı ve eksi sayılarının toplamı, o satırdaki dolu kare sayısıdır. Toplam satırın uzunluğuna eşitse satırda boş kare yoktur. Yan yana iki kare aynı kutup olamayacağı için dolu bir satır artı, eksi, artı, eksi diye dönüşümlü gider. Uzunluk tek sayıysa hangi kutbun bir fazla olduğu, uçlarda hangi kutbun durduğunu da söyler.</p>
+<p>Bir parçayı yerleştirdiğinde komşularına bak. Bir artının yanına değen parçanın o ucu artı olamaz; ya eksidir ya da parça boştur. Bir parçanın iki yönü de komşularıyla çakışıyorsa o parça boştur. Bu küçük adımlar zincirleme ilerler; bir köşeyi çözdüğünde yanındaki satır ve sütunun sayıları da daralır.</p>
+<h2>Gizli sayılar</h2>
+<p>9. bölümden itibaren bazı sayıların yerinde "?" görürsün; bu sayılar ipucu vermez. Yine de bazılarını hesaplayabilirsin. Her mıknatısın tam bir artısı ve bir eksisi vardır. Bu yüzden satırlardaki bütün artıların toplamı, sütunlardaki bütün artıların toplamına ve satırlardaki bütün eksilerin toplamına eşittir; hepsi tahtadaki mıknatıs sayısıdır. Bir grupta tek bir "?" varsa, aynı toplamı veren başka bir gruptan eksik sayıyı bulabilirsin. Örneğin satır eksilerinin hepsi görünüyorsa toplamları mıknatıs sayısını verir; satır artılarında tek bir "?" kalmışsa o sayı, bu toplamdan diğer satır artıları çıkarılarak bulunur.</p>
+<h2>Yıldızlar ve ipucu</h2>
+<p>Bu bulmacada hata yapmanın bir bedeli yok: ipucusuz bitirdiğin her tahta üç yıldız getirir. İpucu, yanlış yerleştirdiğin bir parça varsa önce onu düzeltir, yoksa doğru bir mıknatısı yerine koyar. İpucuyla yerleşen parça kilitlenir, artık değişmez. Her bölümde üç ücretsiz ipucun var; ipucunun yıldızlara etkisi bütün Kafamatik bulmacalarında aynıdır, ayrıntısı <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Köprüler rehberinde</a>.</p>
+<h2>Kısa özet</h2>
+<ul>
+<li>İki sayısı da 0 olan satır ve sütundaki parçaların hepsi boştur.</li>
+<li>Artı sayısı 0 olan satırda yatay mıknatıs olmaz; sütunlarda bu kural dikey parçalar için geçerlidir.</li>
+<li>Artı ve eksi farkı, çizgiyi dikine kesen parçalardan gelir.</li>
+<li>Dolu satır dönüşümlü gider: artı, eksi, artı, eksi.</li>
+<li>Satır ve sütun toplamları eşittir; tek "?" bu eşitlikle bulunur.</li>
+</ul>
+
+<p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Magnets: techniques for finding the poles from the edge numbers</h1>
+<p class="lead">How to read the plus and minus numbers together with the direction of each piece, and work out empty pieces, full rows and hidden numbers without guessing.</p>
+<p>In Kafamatik's Magnets, the board is split into horizontal and vertical pieces two squares long. Each piece is either a magnet, with a plus at one end and a minus at the other, or empty. The numbers around the edges tell you how many pluses and how many minuses each row and column holds. The 20 levels start on a 4×4 board and reach 8×8 in the Expert levels.</p>
+<h2>The rules and the tap order</h2>
+<p>The numbers at the top and left count the pluses in that column or row; the ones at the bottom and right count the minuses. Like poles may never sit side by side: a plus can't have another plus above, below, to its right or to its left. This rule ignores piece borders, so the touching ends of two neighbouring pieces must differ too. Diagonal neighbours don't count.</p>
+<p>Each tap on a piece changes it in this order: empty, a magnet with its plus on the left or top, the same magnet flipped, ×, and empty again. A number turns green when it's met, and red when it's exceeded or when every piece in the line is set and it still falls short. If like poles touch, the warning "Poles clash!" appears at the top. You don't have to put × on pieces that should stay empty, but if you do, numbers that fall short show up in red.</p>
+<h2>Zeros and the direction of a piece</h2>
+<p>Start with the zeros. If both the plus and the minus number of a row are 0, every piece touching that row is empty, including vertical pieces passing through it.</p>
+<p>A less well-known clue lies in a piece's direction. A horizontal magnet gives the row it sits in one plus and one minus at once. A vertical magnet gives its column one plus and one minus. Two things follow from this:</p>
+<ul>
+<li>If a row's plus number is 0, every horizontal piece in that row is empty, and the row's minuses can only come from vertical pieces. The same goes for a row whose minus number is 0.</li>
+<li>If a row's plus and minus numbers differ, the difference comes only from vertical pieces passing through that row. If the difference is 2, at least two vertical pieces must put their plus in this row. Use the same thinking for columns, with horizontal pieces.</li>
+</ul>
+<h2>Full rows and the neighbour chain</h2>
+<p>The plus and minus numbers added together give the number of filled squares in that row. If the total equals the row's length, the row has no empty square. Since two squares side by side can't share a pole, a full row alternates plus, minus, plus, minus. If the length is odd, whichever pole there is one more of also tells you which pole sits at the ends.</p>
+<p>Whenever you place a piece, look at its neighbours. The end of a piece touching a plus can't be a plus; it's either a minus or the piece is empty. If both directions of a piece clash with its neighbours, that piece is empty. These small steps move forward in a chain; once you solve a corner, the numbers of the rows and columns next to it narrow down as well.</p>
+<h2>Hidden numbers</h2>
+<p>From level 9 on you'll see "?" in place of some numbers; those numbers give no clue. Even so, you can work out some of them. Every magnet has exactly one plus and one minus. So the total of all the row pluses equals the total of all the column pluses and the total of all the row minuses; each is the number of magnets on the board. If a group has a single "?", you can find the missing number from another group with the same total. For example, if every row minus is visible, their total gives the number of magnets; if a single "?" remains among the row pluses, that number is this total minus the other row pluses.</p>
+<h2>Stars and hints</h2>
+<p>Mistakes cost nothing in this puzzle: every board you finish without a hint earns three stars. If you've placed a piece wrongly, a hint fixes that first; otherwise it puts a correct magnet in place. A piece placed by a hint is locked and can't be changed. You get three free hints per level; the effect of hints on stars is the same in every Kafamatik puzzle, with the details in the <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Bridges guide</a>.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>Every piece in a row or column whose two numbers are both 0 is empty.</li>
+<li>A row with a plus number of 0 holds no horizontal magnet; for columns the rule applies to vertical pieces.</li>
+<li>The gap between plus and minus comes from pieces crossing the line.</li>
+<li>A full row alternates: plus, minus, plus, minus.</li>
+<li>Row and column totals are equal; a single "?" can be found from that.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
+{% include rehber-diger.html %}

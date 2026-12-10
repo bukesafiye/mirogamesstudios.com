@@ -1,0 +1,84 @@
+---
+layout: "default"
+title: "Şifre Kasası: ipuçlarını okuyup kasayı ilk denemede açmak"
+description: "Kafamatik'teki Şifre Kasası'nda toplam, tek-çift ve tahmin kartı ipuçlarını birlikte kullanarak şifreyi daraltmanın ve canları boşa harcamamanın yolları."
+title_en: "Safe Cracker: reading the clues and opening the safe on the first try"
+description_en: "How to combine sum, odd-even and guess-card clues in Kafamatik's Safe Cracker to narrow down the code without wasting lives."
+theme: "kafamatik"
+back: "/rehber/"
+back_tr: "Rehberler"
+back_en: "Guides"
+---
+<div class="tr">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Şifre Kasası: ipuçlarını okuyup kasayı ilk denemede açmak</h1>
+<p class="lead">Kafamatik'teki Şifre Kasası'nda toplam, tek-çift ve tahmin kartı ipuçlarını birlikte kullanarak şifreyi daraltmanın ve canları boşa harcamamanın yolları.</p>
+<p>Şifre Kasası'nda kasanın üzerinde rakam kutuları, altında bir ipucu listesi ve tuş takımı vardır. Bir kutuya dokunup aşağıdan rakam girersin; bütün kutular dolunca ✓ ile kasayı açmayı denersin. İpuçlarının hepsi birlikte düşünüldüğünde yalnızca tek bir şifre çıkar. Bu yazıda ipucu türlerini tek tek açıp, onları birleştirerek tahmine gerek bırakmadan şifreyi bulmanın yollarını anlatıyoruz.</p>
+<h2>Temel kurallar</h2>
+<p>Her şifrede rakamların hepsi birbirinden farklıdır; kasanın altında da "Şifredeki rakamların hepsi farklı." notu durur. Bu tek kural, birçok ipucunu çok daha güçlü yapar. Üç canın var. Yanlış şifre bir can götürür ve kutular boşalır. Üç yanlışta kasa açılmaz ve bölümü yeniden denemen gerekir. Yıldızlar deneme sayısına bağlıdır: ilk denemede açarsan üç, ikincide iki, üçüncüde bir yıldız alırsın.</p>
+<p>Yanlış tahminler boşa gitmez. Her yanlış şifre, "Sen" etiketiyle listeye yeni bir ipucu olarak eklenir ve kaç rakamın doğru olduğunu söyler. Kullandığın bir ipucuna dokunursan üstü çizilir; uzun listelerde hangilerinin kaldığını böyle takip edersin.</p>
+<h2>İpucu türleri ve ne işe yaradıkları</h2>
+<ul>
+<li><b>"İlk rakam 4." gibi kesin yer ipuçları:</b> doğrudan kutuya yaz. Rakamlar farklı olduğu için o rakam başka hiçbir kutuya gelemez.</li>
+<li><b>"Şifrede 6 var / yok":</b> yok diyenler aday rakamları azaltır; var diyenler, kutuları doldururken unutmaman gereken rakamlardır.</li>
+<li><b>"Son rakam tek / çift":</b> o kutu için adayları beşe indirir.</li>
+<li><b>"2. rakam en büyüğü / en küçüğü":</b> o kutudaki rakamın diğer bütün rakamlardan büyük ya da küçük olduğunu söyler. Diğer kutulardan birini bildiğin anda bu kutunun alt ya da üst sınırı belli olur.</li>
+<li><b>"2. rakam, ilk rakamdan büyük":</b> iki kutuyu birbirine bağlar. Bir zincir oluştururlarsa sıralamayı tamamen verir.</li>
+<li><b>"Rakamların toplamı 24.":</b> farklı rakam kuralıyla birleşince çok güçlüdür. Üç haneli bir şifrede toplam 24 ise rakamlar ancak 7, 8 ve 9 olabilir; toplam 3 ise 0, 1 ve 2. Toplam uç değerlere yakınsa rakam kümesi neredeyse kendiliğinden çıkar.</li>
+</ul>
+<h2>Tahmin kartlarını okumak</h2>
+<p>Bazı ipuçları bir şifre ve onun sonucunu gösterir: "2 rakam doğru ve yerinde", "1 rakam var, yeri yanlış" ya da "Bu rakamların hiçbiri yok". İki sayıyı toplarsan, karttaki rakamlardan kaçının şifrede bulunduğunu bulursun. "Hiçbiri yok" kartı, karttaki bütün rakamları tek hamlede eler. "Doğru ve yerinde" sayısı 0 ise, karttaki rakamların hiçbiri gösterildiği kutuda değildir; bu da kutu başına bir aday daha siler.</p>
+<p>Küçük bir örnek: kartta 482 yazıyor ve "2 rakam doğru ve yerinde" diyor; ayrıca "Şifrede 5 var" ve "İlk rakam tek" ipuçları var. Üç kutudan ikisi 4, 8, 2 ile aynı, üçüncüsünde 5 olmalı. Seçenekler 582, 452 ve 485'tir. İlk rakam tek olduğuna göre şifre 582'dir. Gerçek kasalarda da yöntem aynı: kartın izin verdiği az sayıdaki seçeneği yaz, sonra diğer ipuçlarıyla ele.</p>
+<h2>Canlarını akıllıca kullan</h2>
+<p>Üç yıldız için ilk denemede açman gerektiğinden, ✓'ye basmadan önce yazdığın şifreyi her ipucuyla tek tek karşılaştır. İki seçenek arasında kaldıysan ve ipucu kalmadıysa, mutlaka listedeki her ipucuna uyan bir şifre dene. Böylece tahminin hem doğru olma şansı taşır hem de yanlışsa geri gelen kart, iki seçenek arasındaki farkı gösterir.</p>
+<p>İpucu düğmesi soldan başlayarak henüz açılmamış ilk kutunun doğru rakamını yazar. Açılan kutu yanlış denemeden sonra da yerinde kalır. Kasaların ücretsiz ipucu sayısı haneye göre artar: 3 ve 4 haneli kasalarda iki (ilk kasada üç), 5 ve 6 hanelilerde üç, 7 hanelilerde dört ipucun var. İpucunun yıldıza etkisini <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Köprüler rehberinde</a> anlattık. Burada şuna dikkat et: ipucu kullanıp ilk denemede açsan bile o sınır geçerlidir.</p>
+<h2>Bölümler ve zamana karşı mod</h2>
+<p>Kasalar beş bölüme ayrılır: 3, 4, 5, 6 ve 7 haneli kasalar, her bölümde beşer tane. Kolay kasalar yalnız 3 haneli bölümdedir; 6 haneli bölümün ortasından itibaren hepsi Uzman zorluğundadır. Şifre uzadıkça tahmin kartları çoğalır; son kasalarda listede üç karta kadar rastlarsın. "Zamana karşı" modunda her kasanın bir hedef süresi vardır; ilk kasada 60 saniye olan hedef, sonuncusunda 220 saniyeye çıkar. Hedefi geçersen hız madalyası kazanırsın; süre dolsa da oynamaya devam edebilirsin.</p>
+<h2>Kısa özet</h2>
+<ul>
+<li>Rakamlar hep farklıdır; kesin yer ipuçlarını önce yaz.</li>
+<li>Uç değere yakın toplamlar rakam kümesini neredeyse tek başına verir.</li>
+<li>Tahmin kartında iki sayının toplamı, kaç rakamın şifrede olduğunu söyler.</li>
+<li>✓'ye basmadan şifreni her ipucuyla karşılaştır; yanlış deneme bir yıldız götürür.</li>
+<li>Yanlış tahminler yeni ipucu olur; kalan seçenekleri ayıracak bir tahmin seç.</li>
+</ul>
+
+<p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+</div>
+<div class="en">
+<p class="rehber-tarih">2026-12-11</p>
+<h1>Safe Cracker: reading the clues and opening the safe on the first try</h1>
+<p class="lead">How to combine sum, odd-even and guess-card clues in Kafamatik's Safe Cracker to narrow down the code without wasting lives.</p>
+<p>In Safe Cracker the safe has a row of digit boxes, with a list of clues and a keypad below. You tap a box and enter a number underneath; once every box is filled, you try to open the safe with ✓. Taken together, all the clues leave only one possible code. In this guide we go through the clue types one by one and show how to combine them to find the code without having to guess.</p>
+<h2>The basic rules</h2>
+<p>Every digit in a code is different from the others; the note under the safe says so too: "All digits in the code are different." This one rule makes many clues much stronger. You have three lives. A wrong code costs a life and empties the boxes. After three wrong codes the safe stays shut and you have to try the level again. Stars depend on the number of tries: open it on the first try for three stars, on the second for two, on the third for one.</p>
+<p>Wrong guesses aren't wasted. Each wrong code is added to the list as a new clue with the "You" tag, telling you how many digits were right. Tap a clue you've used and it gets crossed out; that's how you keep track of what's left in long lists.</p>
+<h2>Clue types and what they're good for</h2>
+<ul>
+<li><b>Exact-position clues like "The first digit is 4.":</b> write it straight into the box. Since the digits are all different, that digit can't go in any other box.</li>
+<li><b>"The code has a 6" / "There is no 6 in the code":</b> the "no" clues shrink the list of candidate digits; the "has" clues are digits you mustn't forget while filling the boxes.</li>
+<li><b>"The last digit is odd / even":</b> cuts that box's candidates down to five.</li>
+<li><b>"The 2nd digit is the biggest / the smallest":</b> tells you the digit in that box is bigger or smaller than every other digit. As soon as you know one of the other boxes, this box gets a lower or upper limit.</li>
+<li><b>"The 2nd digit is bigger than the first digit":</b> ties two boxes together. If several of these form a chain, they give you the whole order.</li>
+<li><b>"The digits add up to 24.":</b> very powerful combined with the all-different rule. In a three-digit code, a sum of 24 can only be 7, 8 and 9; a sum of 3 can only be 0, 1 and 2. When the sum is close to either extreme, the set of digits almost falls out on its own.</li>
+</ul>
+<h2>Reading the guess cards</h2>
+<p>Some clues show a code and its result: "2 digits right and in place", "1 digit is in the code, wrong place" or "None of these digits". Add the two numbers together and you know how many of the card's digits are in the code. A "None of these digits" card rules out every digit on it in one go. If the "right and in place" count is 0, none of the card's digits is in the box where it's shown, which removes one more candidate per box.</p>
+<p>A small example: a card shows 482 and says "2 digits right and in place"; there are also the clues "The code has a 5" and "The first digit is odd". Two of the three boxes match 4, 8, 2, and the third must hold the 5. The options are 582, 452 and 485. Since the first digit is odd, the code is 582. The method is the same in the real safes: write down the few options the card allows, then rule them out with the other clues.</p>
+<h2>Spend your lives wisely</h2>
+<p>Since three stars require opening the safe on the first try, check the code you've entered against each clue one by one before pressing ✓. If you're stuck between two options and out of hints, always try a code that fits every clue on the list. That way your guess has a real chance of being right, and if it's wrong, the card that comes back shows the difference between the two options.</p>
+<p>The hint button fills in the correct digit of the first box, from the left, that hasn't been opened yet. An opened box stays in place even after a wrong try. The number of free hints grows with the number of digits: you get two on 3- and 4-digit safes (three on the very first safe), three on 5- and 6-digit safes, and four on 7-digit safes. We explained how hints affect stars in the <a href="/rehber/kafamatik-kopruler-cozum-teknikleri.html">Bridges guide</a>. Keep in mind that the cap applies here even if you use a hint and then open the safe on the first try.</p>
+<h2>Levels and Beat the clock mode</h2>
+<p>The safes are split into five sections: 3-, 4-, 5-, 6- and 7-digit safes, five in each. Easy safes appear only in the 3-digit section; from the middle of the 6-digit section on, they're all Expert. The longer the code, the more guess cards there are; in the last safes you'll find up to three cards in the list. In "Beat the clock" mode every safe has a goal time; it's 60 seconds on the first safe and rises to 220 seconds on the last. Beat the goal to win a speed medal; you can keep playing even when time runs out.</p>
+<h2>Quick summary</h2>
+<ul>
+<li>The digits are always different; write in the exact-position clues first.</li>
+<li>A sum close to either extreme almost gives you the set of digits on its own.</li>
+<li>On a guess card, the two numbers added together tell you how many of its digits are in the code.</li>
+<li>Check your code against every clue before pressing ✓; a wrong try costs a star.</li>
+<li>Wrong guesses become new clues; choose a guess that separates the remaining options.</li>
+</ul>
+
+<p class="rehber-indir">You can download Kafamatik from the <a href="/Store/kafamatik/">game page</a> or from <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play</a>.</p>
+</div>
+{% include rehber-diger.html %}
