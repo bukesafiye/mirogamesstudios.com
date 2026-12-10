@@ -1,0 +1,36 @@
+:root{--bg:#0f1220;--kart:#181c2e;--cizgi:#2a3050;--yazi:#e8eaf3;--soluk:#a3a9c2;--vurgu:#ffb347;--vurgu2:#ff5a5f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--yazi);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--vurgu)}
+.kap{max-width:880px;margin:0 auto;padding:0 20px}
+.ust{border-bottom:1px solid var(--cizgi);background:#0b0e19}
+.ust .kap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--yazi);text-decoration:none;font-size:19px}
+.logo img{border-radius:8px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--soluk);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--yazi)}
+main{padding-top:28px;padding-bottom:48px}
+h1{font-size:34px;line-height:1.2;margin:.4em 0 .4em}
+h2{font-size:24px;margin:1.6em 0 .5em}
+h3{margin:0 0 2px;font-size:19px}
+.giris{color:var(--soluk);font-size:19px}
+.kahraman{padding:24px 0 8px}
+.dugme{display:inline-block;background:var(--vurgu);color:#1c1206;font-weight:600;padding:9px 16px;border-radius:10px;text-decoration:none;margin:4px 6px 4px 0}
+.dugme.ikincil{background:transparent;color:var(--vurgu);border:1px solid var(--vurgu)}
+.oyun{display:flex;gap:16px;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:16px;margin:12px 0}
+.oyun img{border-radius:16px;flex:none}
+.oyun p{margin:.3em 0}
+.oyun .tur{color:var(--soluk);font-size:14px;margin:0}
+.oyun .dugme{font-size:14px;padding:6px 12px}
+.rehberler{list-style:none;padding:0}
+.rehberler li{margin:10px 0}
+.rehberler a{display:block;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--yazi)}
+.rehberler a:hover{border-color:var(--vurgu)}
+.rehberler span{display:block;color:var(--soluk);font-size:15px;margin-top:2px}
+.yazi .ust-bilgi{color:var(--soluk);font-size:14px;margin:0}
+.yazi .indir{background:var(--kart);border-left:4px solid var(--vurgu2);padding:12px 16px;border-radius:8px;margin-top:2em}
+.alt{border-top:1px solid var(--cizgi);color:var(--soluk);font-size:14px;padding:18px 0}
+.alt a{color:var(--soluk)}
+@media (max-width:560px){h1{font-size:28px}.oyun{flex-direction:column}nav{gap:12px}}
