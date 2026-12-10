@@ -1,0 +1,44 @@
+---
+layout: "default"
+title: "Köprüler bulmacası: kurallar ve adım adım çözüm teknikleri"
+description: "Adalardaki sayıları okuyup kesin köprüleri bulmanın, ağı kopmadan birleştirmenin ve tahmin etmeden ilerlemenin yolları."
+theme: "kafamatik"
+back: "/rehber/"
+back_tr: "Rehberler"
+back_en: "Guides"
+---
+<p class="rehber-tarih">2026-12-10</p>
+<h1>Köprüler bulmacası: kurallar ve adım adım çözüm teknikleri</h1>
+<p class="lead">Adalardaki sayıları okuyup kesin köprüleri bulmanın, ağı kopmadan birleştirmenin ve tahmin etmeden ilerlemenin yolları.</p>
+<p>Kafamatik'teki Köprüler oyununda önüne kare bir deniz haritası gelir; adaların üzerinde birer sayı yazar. Görevin, her adaya o sayı kadar köprü bağlamak ve sonunda bütün adaları tek bir ağda birleştirmek. İlk bölümler 6×6 haritada birkaç adayla başlar, Uzman bölümlerinde harita 10×10'a çıkar. Bu yazıda kuralları netleştirip, tahmine başvurmadan ilerlemeni sağlayan düşünme adımlarını sırayla anlatıyoruz.</p>
+<h2>Kurallar tam olarak ne diyor?</h2>
+<p>Bir adanın komşusu, aynı satırda ya da sütunda arada başka ada olmadan gördüğü ilk adadır. Köprüler yalnızca komşular arasında, düz çizgi halinde kurulur; çapraz köprü yoktur. İki ada arasında en çok iki köprü olabilir. Köprüler birbirini kesemez: kesecek bir köprü kurmaya çalışırsan oyun izin vermez ve engel olan köprüyü gösterir. Son kural en çok unutulanıdır: bütün sayılar tutsa bile adalar birbirinden kopuk gruplar halinde kalıyorsa bulmaca bitmez. Oyun bu durumda "Sayılar tamam ama adalar tek ağ değil" uyarısını verir.</p>
+<p>Kontrol için üst kısımdaki iki sayaca bak. "Ada" sayacı kaç adanın sayısını tamamladığını, "Köprü" sayacı ise kaç köprü kurduğunu ve toplamda kaç köprü gerektiğini gösterir. Gereken köprü sayısı, adalardaki sayıların toplamının yarısıdır, çünkü her köprü iki adaya birden sayılır.</p>
+<h2>İlk bakışta kesin olan köprüler</h2>
+<p>Her haritada hiç düşünmeden kurabileceğin köprüler vardır. Onları bulmak için her adanın sayısını komşu sayısıyla karşılaştır:</p>
+<ul>
+<li><b>Sayı, komşu sayısının iki katıysa</b> her komşuya çift köprü gider. İki komşulu bir 4, üç komşulu bir 6, dört komşulu bir 8 böyledir. Oyunun ilk açılıştaki rehberi de tam bu durumu gösterir.</li>
+<li><b>Sayı, iki katın bir eksiğiyse</b> her komşuya en az bir köprü gider. Örneğin iki komşulu bir 3'ün iki komşusuna da birer köprü kurabilirsin; üçüncü köprünün yeri sonra belli olur.</li>
+<li><b>Tek komşusu olan adanın</b> bütün köprüleri o komşuya gider.</li>
+<li>Bir köprü hattında en fazla, iki adanın küçük sayısı kadar köprü olabilir. Yanındaki ada 1 ise oraya çift köprü kuramazsın.</li>
+</ul>
+<h2>Ağ kuralını çözüm aracına çevir</h2>
+<p>Tek ağ kuralı yalnızca bir yasak değil, aynı zamanda güçlü bir ipucudur. İki tane 1 yazan ada birbirine bağlanırsa ikisi de dolar ve haritanın geri kalanından kopar; bu yüzden, haritada başka ada varsa iki 1'i birbirine bağlama. Aynı mantıkla iki tane 2 yazan ada arasına çift köprü kurulamaz. Daha genel hali şöyle: tamamlanmış ama haritanın tamamını içermeyen bir grup oluşturan her hamle yanlıştır.</p>
+<p>Bir de tersini düşün. Bir köprü hattı olmadan bazı adalara hiçbir yoldan ulaşılamayacaksa, o hatta en az bir köprü gerekir. Haritanın bir köşesinde tek geçitle bağlanan ada grupları bu yüzden çoğu zaman çözümün ilk kesin parçasıdır.</p>
+<h2>Kesişmeleri erken düşün</h2>
+<p>Köprüler kesişemediği için uzun bir yatay köprü, altından geçmek isteyen bütün dikey köprüleri kapatır. Bir adanın komşularından biri böyle bir köprüyle kesilecekse, o komşu aslında yok sayılır ve ada için seçenekler daralır. Bazen "bu köprüyü kurarsam şu ada sayısını tamamlayamaz" diye düşünmek, hangi köprünün kurulamayacağını kesinleştirir. Bu da yukarıdaki sayı karşılaştırmalarını yeniden çalıştırır; çözüm zincirleme ilerler.</p>
+<h2>Dokunma, sürükleme ve geri alma</h2>
+<p>Bir adaya dokunup ardından komşusuna dokunduğunda araya köprü kurulur. Adadan komşuya doğru sürüklemek de aynı işi yapar. Var olan bir köprüye ya da iki ada arasındaki suya dokundukça sayı 1, 2, 0 sırasıyla değişir. Yanlış bir hamlede geri al düğmesi son değişikliği iptal eder. Hata yapmanın yıldız açısından bir bedeli yoktur: ipucu kullanmadan biten her harita üç yıldız getirir. Bu yüzden emin olmadığın bir köprüyü denemekten çekinme, ama çıkmaza girdiğinde geri almayı unutma.</p>
+<h2>İpucunu ne zaman kullanmalı?</h2>
+<p>İpucu, satır ve sütun numarasıyla iki ada arasında kaç köprü olması gerektiğini söyler ve onu senin yerine kurar. Yanlış kurduğun bir köprü varsa, onu düzeltir; doğru köprüyü kesen köprüleri de kaldırır. Her bölümde en az üç ücretsiz ipucun var, sonrası yıldızla alınır. Yalnız şunu bil: bir ipucu kullanırsan o bölümden en fazla iki, iki ya da daha fazla ipucu kullanırsan en fazla bir yıldız alırsın. Önce yukarıdaki kesin köprü adımlarını tüket, ipucunu gerçekten takıldığın yere sakla.</p>
+<h2>Kısa özet</h2>
+<ul>
+<li>Her adanın sayısını komşu sayısıyla karşılaştır; çift ve kesin köprüleri önce kur.</li>
+<li>İki 1'i ya da çift köprülü iki 2'yi birbirine kapatma; ağ kopar.</li>
+<li>Tek geçitli bölgelere giden hatta en az bir köprü vardır.</li>
+<li>Uzun köprülerin kestiği hatları hesaba katıp seçenekleri daralt.</li>
+<li>Hata yıldız götürmez, ipucu götürür; geri almayı rahatça kullan.</li>
+</ul>
+
+<p class="rehber-indir">Kafamatik'i <a href="/Store/kafamatik/">oyun sayfasından</a> ya da <a href="https://play.google.com/store/apps/details?id=com.mirogames.kafamatik">Google Play'den</a> indirebilirsin.</p>
+{% include rehber-diger.html %}

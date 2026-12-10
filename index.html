@@ -50,9 +50,14 @@ description: MiroGames — small, strange, atmospheric games for your phone.
     </div>
     <p><span class="tr">Oyunlarımızı geliştiren ekipten başlangıç ve strateji rehberleri.</span><span class="en">Beginner and strategy guides from the team that makes our games (in Turkish).</span></p>
     <ul class="rehber-liste">
-      {%- assign rehberler = site.pages | where_exp: "p", "p.url contains '/rehber/'" | where_exp: "p", "p.url != '/rehber/'" %}
+      {%- assign rehberler = site.pages | where_exp: "p", "p.url contains '/rehber/'" | where_exp: "p", "p.url != '/rehber/'" | sort: "url" %}
+      {%- for g in site.data.games %}
       {%- for r in rehberler %}
-      <li><a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b><span>{{ r.description }}</span></a></li>
+      {%- if r.theme == g.slug %}
+      <li><a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b><span>{{ g.name.tr }}</span></a></li>
+      {%- break %}
+      {%- endif %}
+      {%- endfor %}
       {%- endfor %}
     </ul>
     <p><a href="{{ '/rehber/' | relative_url }}"><span class="tr">Tüm rehberler →</span><span class="en">All guides →</span></a></p>
