@@ -1,0 +1,13 @@
+{%- assign oyun_rehber = site.pages | where_exp: "p", "p.url contains '/rehber/'" | where: "theme", include.game | sort: "url" %}
+{%- if oyun_rehber.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2><span class="tr">Rehberler</span><span class="en">Guides (in Turkish)</span></h2></div>
+    <ul class="rehber-liste">
+      {%- for r in oyun_rehber %}
+      <li><a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b><span>{{ r.description }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

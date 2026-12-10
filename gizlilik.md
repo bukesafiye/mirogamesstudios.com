@@ -17,7 +17,7 @@ back_en: Home
 - Bu sitede **hesap, üyelik ya da form yok**; senden ad, mail gibi bir bilgi istemiyoruz.
 - Ziyaret istatistikleri için **Google Analytics**, reklam göstermek için **Google AdSense** kullanıyoruz. Bu iki hizmet tarayıcına **çerez** yazabilir.
 - Kişiselleştirilmiş reklamları istediğin an kapatabilirsin ([aşağıda](#reklamlar)).
-- Verini satmıyoruz. Oyunlarımızda reklam yok; reklamlar yalnızca bu web sitesinde.
+- Verini satmıyoruz. Bu sayfa yalnızca web sitesini kapsar; oyunlarımızın reklam ve veri durumu her oyunun kendi gizlilik sayfasında yazar (çoğunda reklam yoktur).
 
 ## Veri sorumlusu
 
@@ -80,7 +80,7 @@ Bu politikayı değiştirirsek bu sayfada yeni tarihiyle yayınlarız.
 - This site has **no accounts, sign-ups or forms**; we don't ask for your name, email or anything else.
 - We use **Google Analytics** for visit statistics and **Google AdSense** to show ads. Both may store **cookies** in your browser.
 - You can turn off personalised ads at any time ([see below](#ads)).
-- We don't sell your data. Our games have no ads; ads appear only on this website.
+- We don't sell your data. This page covers the website only; each game's ads and data are described on its own privacy page (most have no ads).
 
 ## Who is responsible
 
