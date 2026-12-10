@@ -1,14 +1,13 @@
+---
+layout: null
+sitemap: false
+---
 <?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%} Every HTML page except those with `sitemap: false` (the /indir/ redirects). {%- endcomment %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mirogamesstudios.com/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/oyunlar.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/rehber/</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/hakkimizda.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/iletisim.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/gizlilik.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/kullanim-kosullari.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/rehber/mahalle-patronu-baslangic.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/rehber/mahalle-patronu-bozulma-ve-fiyat.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/rehber/mahalle-patronu-sube-mi-sehir-mi.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://mirogamesstudios.com/rehber/mahalle-patronu-hal-ihale-ortaklik.html</loc><lastmod>2026-12-10</lastmod></url>
+{%- for p in site.html_pages %}
+{%- unless p.sitemap == false or p.url contains '404' %}
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc></url>
+{%- endunless %}
+{%- endfor %}
 </urlset>

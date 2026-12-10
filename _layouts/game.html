@@ -1,0 +1,146 @@
+---
+layout: default
+full: true
+---
+{%- comment -%}
+Standard game page. Content comes from the page's front matter (see
+Store/cuppa/index.md); names, logo, color and icon come from _data/games.yml (apps: _data/apps.yml).
+Every text field is { tr: "...", en: "..." }.
+{%- endcomment -%}
+{%- assign all_items = site.data.games | concat: site.data.apps -%}
+{%- assign g = all_items | where: 'slug', page.game | first -%}
+{%- assign shot_dir = '/assets/img/shots/' | append: page.game -%}
+<section class="game-hero">
+  <div class="wrap game-hero-grid">
+    <div>
+      {%- include mobile-get.html game=g %}
+      {%- if g.logo.tr == g.logo.en %}
+      <img class="game-logo" src="{{ g.logo.tr | relative_url }}" alt="{{ g.name.en }}">
+      {%- else %}
+      <img class="game-logo tr" src="{{ g.logo.tr | relative_url }}" alt="{{ g.name.tr }}">
+      <img class="game-logo en" src="{{ g.logo.en | relative_url }}" alt="{{ g.name.en }}">
+      {%- endif %}
+      <p class="lead">
+        <span class="tr">{{ page.lead.tr }}</span>
+        <span class="en">{{ page.lead.en }}</span>
+      </p>
+      <ul class="chips">
+        {%- for c in page.chips %}
+        <li>{% if c.tr == c.en %}{{ c.tr }}{% else %}<span class="tr">{{ c.tr }}</span><span class="en">{{ c.en }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      <div class="hero-actions">
+        {%- include store.html game=g %}
+        {%- unless g.app_store or g.google_play or g.play_test or g.testflight %}
+        <span class="btn primary soon"><span class="tr">{{ g.status.tr }}</span><span class="en">{{ g.status.en }}</span></span>
+        {%- endunless %}
+        <a class="btn" href="support.html"><span class="tr">Destek</span><span class="en">Support</span></a>
+      </div>
+      {%- include store.html game=g part='qr' %}
+    </div>
+    {%- if page.shots.size > 0 %}
+    <div class="phone">
+      {%- assign first = page.shots | first %}
+      <img class="tr" src="{{ shot_dir | append: '-tr-' | append: first | append: '.jpg' | relative_url }}" alt="{{ g.name.tr }} oyun içi ekran">
+      <img class="en" src="{{ shot_dir | append: '-en-' | append: first | append: '.jpg' | relative_url }}" alt="{{ g.name.en }} gameplay screen">
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2><span class="tr">{{ page.features_title.tr }}</span><span class="en">{{ page.features_title.en }}</span></h2></div>
+    <div class="features">
+      {%- for f in page.features %}
+      <div class="feature"><span class="num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <b><span class="tr">{{ f.title.tr }}</span><span class="en">{{ f.title.en }}</span></b>
+        <span><span class="tr">{{ f.text.tr }}</span><span class="en">{{ f.text.en }}</span></span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if page.mini_games %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2><span class="tr">{{ page.mini_games_title.tr }}</span><span class="en">{{ page.mini_games_title.en }}</span></h2></div>
+    {%- if page.mini_games_note %}
+    <p class="minis-note"><span class="tr">{{ page.mini_games_note.tr }}</span><span class="en">{{ page.mini_games_note.en }}</span></p>
+    {%- endif %}
+    <div class="minis">
+      {%- for m in page.mini_games %}
+      <div class="mini">
+        <img src="{{ m.icon | relative_url }}" alt="{{ m.name.tr }} / {{ m.name.en }}" width="72" height="72" loading="lazy">
+        <div>
+          <b><span class="tr">{{ m.name.tr }}</span><span class="en">{{ m.name.en }}</span></b>
+          <p><span class="tr">{{ m.text.tr }}</span><span class="en">{{ m.text.en }}</span></p>
+          {%- if m.levels %}<small><span class="tr">{{ m.levels }} bölüm</span><span class="en">{{ m.levels }} levels</span></small>{% endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{%- if page.shots.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2><span class="tr">Ekranlar</span><span class="en">Screens</span></h2></div>
+    <div class="shots">
+      {%- for s in page.shots %}
+      {%- assign alt = page.shot_alts[forloop.index0] %}
+      <figure>
+        <img class="tr" src="{{ shot_dir | append: '-tr-' | append: s | append: '.jpg' | relative_url }}" alt="{% if alt %}{{ alt.tr }}{% else %}{{ g.name.tr }} ekran görüntüsü{% endif %}" loading="lazy">
+        <img class="en" src="{{ shot_dir | append: '-en-' | append: s | append: '.jpg' | relative_url }}" alt="{% if alt %}{{ alt.en }}{% else %}{{ g.name.en }} screenshot{% endif %}" loading="lazy">
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt><span class="tr">Tür</span><span class="en">Genre</span></dt><dd><span class="tr">{{ page.genre.tr }}</span><span class="en">{{ page.genre.en }}</span></dd></div>
+      <div><dt><span class="tr">Yaş</span><span class="en">Age</span></dt><dd><span class="tr">{{ page.age.tr | default: 'Herkes' }}</span><span class="en">{{ page.age.en | default: 'Everyone' }}</span></dd></div>
+      <div><dt><span class="tr">İnternet</span><span class="en">Internet</span></dt><dd><span class="tr">{{ page.internet.tr | default: 'Gerekmez' }}</span><span class="en">{{ page.internet.en | default: 'Not needed' }}</span></dd></div>
+      <div><dt><span class="tr">Veri</span><span class="en">Data</span></dt><dd>{% unless g.privacy == false %}<a href="privacy.html">{% endunless %}<span class="tr">{{ page.data_note.tr | default: 'Hiçbir veri toplanmaz' }}</span><span class="en">{{ page.data_note.en | default: 'No data collected' }}</span>{% unless g.privacy == false %}</a>{% endunless %}</dd></div>
+    </dl>
+  </div>
+</section>
+
+{%- if page.quote %}
+<section class="section">
+  <p class="quote wrap"><span class="tr">{{ page.quote.tr }}</span><span class="en">{{ page.quote.en }}</span></p>
+</section>
+{%- endif %}
+
+{% include ad.html %}
+
+{%- comment -%} Structured data for search engines (schema.org MobileApplication). {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": {{ g.name.en | jsonify }},
+  "alternateName": {{ g.name.tr | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ g.icon | absolute_url | jsonify }},
+  "applicationCategory": {{ page.app_category | default: 'GameApplication' | jsonify }},
+  "operatingSystem": "Android, iOS",
+  "inLanguage": {{ page.languages | default: "tr,en" | split: "," | jsonify }},
+  "genre": {{ page.genre.en | jsonify }},
+  {%- if page.age %}
+  "contentRating": {{ page.age.en | jsonify }},
+  {%- endif %}
+  {%- if page.mini_games %}
+  "hasPart": [{% for m in page.mini_games %}{"@type": "VideoGame", "name": {{ m.name.en | jsonify }}, "alternateName": {{ m.name.tr | jsonify }}, "description": {{ m.text.en | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  {%- endif %}
+  "screenshot": [{% for s in page.shots %}{{ shot_dir | append: '-en-' | append: s | append: '.jpg' | absolute_url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "author": {"@type": "Organization", "name": "MiroGames", "url": {{ '/' | absolute_url | jsonify }}}
+}
+</script>

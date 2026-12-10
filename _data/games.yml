@@ -1,0 +1,224 @@
+# Every game on the site. The home page cards, the colored game links in the
+# header, the floating icons in the home hero and each game's color theme are
+# all generated from this list. See CLAUDE.md for how to add a new game.
+#
+# slug      folder under /Store/ and the theme name (theme-<slug>)
+# name      tr/en title; logo: tr/en image (same file for both is fine)
+# nav_name  optional shorter tr/en label for the header pill (long names overflow it)
+# color     the game's accent: header dot, card glow, buttons on its pages;
+#           pick a hue no other game uses
+# theme     optional extra palette for the game's pages (bg, surface, text...)
+# card_bg   optional background behind the logo on the home card
+# google_play / app_store  store URLs once the game is live: they replace the
+#           "coming soon" button on its page with store buttons and QR codes
+# play_test Android package while the game is only in Google Play closed testing
+#           (not public yet): listed under "in testing" on /test/
+- slug: ghostshift
+  name: { tr: "Hayalet Vardiya", en: "GhostShift" }
+  tagline: { tr: "Gece vardiyası korku bulmacası", en: "Night-shift horror puzzle" }
+  summary:
+    tr: "Gece vardiyası, saat 03:17. Kurallara uy, hayaletleri yakala, sabaha çıkmaya çalış."
+    en: "Night shift, 03:17. Follow the rules, spot the ghosts, survive until morning."
+  status: { tr: "Google Play'de", en: "On Google Play" }
+  chips:
+    - { tr: "Korku", en: "Horror" }
+    - { tr: "Bulmaca", en: "Puzzle" }
+    - { tr: "20 gece", en: "20 nights" }
+  color: "#3fe0f0"
+  glow: "rgba(63, 224, 240, .35)"
+  icon: /assets/img/ghostshift-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.ghostshift
+  testflight: https://testflight.apple.com/join/mzVxaaKa
+  beta: 8
+  logo: { tr: /assets/img/ghostshift-logo-tr.webp, en: /assets/img/ghostshift-logo-en.webp }
+
+- slug: lostfoundgame
+  name: { tr: "Kayıp Eşya Bürosu", en: "Lost & Found Office" }
+  tagline: { tr: "Her eşyanın bir hikâyesi var", en: "Every object has a story" }
+  summary:
+    tr: "Kayıp eşyaları sahiplerine kavuştur, büroyu büyüt ve eski sahibinden kalan sırrı çöz."
+    en: "Return lost things to their owners, grow the office and uncover the secret its former owner left behind."
+  status: { tr: "Google Play'de", en: "On Google Play" }
+  chips:
+    - { tr: "Gizem", en: "Mystery" }
+    - { tr: "Simülasyon", en: "Simulation" }
+    - { tr: "Rahat", en: "Cozy" }
+  color: "#e4b462"
+  glow: "rgba(228, 180, 98, .3)"
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(228, 180, 98, .30), transparent 75%), #140e09"
+  icon: /assets/img/lostfound-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.lostfoundoffice
+  testflight: https://testflight.apple.com/join/HSjSM5at
+  beta: 7
+  logo: { tr: /assets/img/lostfound-logo-tr.webp, en: /assets/img/lostfound-logo-en.webp }
+
+- slug: alchemyshop
+  name: { tr: "Simyacının Dükkânı", en: "Alchemist’s Shop" }
+  tagline: { tr: "Ateşi ayarla, karışımı dengele", en: "Tune the fire, balance the brew" }
+  summary:
+    tr: "Malzemeleri element, ısı ve dengeye göre birleştir, kazanın ateşini ayarla ve grimuardaki 25 iksiri keşfet."
+    en: "Combine ingredients by element, heat and balance, tune the cauldron's fire and discover 25 potions in the grimoire."
+  status: { tr: "Google Play'de", en: "On Google Play" }
+  chips:
+    - { tr: "Bulmaca", en: "Puzzle" }
+    - { tr: "Simülasyon", en: "Simulation" }
+    - { tr: "Reklamsız", en: "No ads" }
+  color: "#c9a2ff"
+  glow: "rgba(201, 162, 255, .3)"
+  theme: { glow: "rgba(150, 100, 230, .28)" }
+  icon: /assets/img/alchemyshop-potion.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.simyacininDukkani
+  testflight: https://testflight.apple.com/join/1Yh37113
+  beta: 9
+  logo: { tr: /assets/img/alchemyshop-logo.webp, en: /assets/img/alchemyshop-logo-en.webp }
+
+- slug: cuppa
+  name: { tr: "CUPPA", en: "CUPPA" }
+  tagline: { tr: "Sek, sıçra, basket at", en: "Bounce, jump, shoot" }
+  summary:
+    tr: "Duvarlardan sek, dönen çelik kolları aş ve topu çemberin üstünden potalara düşür. 8 dünya, 19 top, 20.000 metre."
+    en: "Bounce off the walls, get past spinning steel arms and drop the ball into the hoops from above. 8 worlds, 19 balls, 20,000 m."
+  status: { tr: "Google Play'de", en: "On Google Play" }
+  chips:
+    - { tr: "Arcade", en: "Arcade" }
+    - { tr: "Basketbol", en: "Basketball" }
+    - { tr: "Reklamsız", en: "No ads" }
+  color: "#ff7a3d"
+  glow: "rgba(255, 122, 61, .3)"
+  theme: { glow: "rgba(90, 180, 245, .28)", button_text: "#1c1206" }
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(110, 195, 250, .32), transparent 75%), #0a1420"
+  icon: /assets/img/cuppa-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.cuppa
+  testflight: https://testflight.apple.com/join/5CHhqN9Q
+  beta: 4
+  logo: { tr: /assets/img/cuppa-logo.webp, en: /assets/img/cuppa-logo.webp }
+
+- slug: dedektifbros
+  name: { tr: "Dedektif Bros", en: "Dedektif Bros" }
+  tagline: { tr: "Birlikte sorgula, gizlice karar ver", en: "Interrogate together, decide in secret" }
+  summary:
+    tr: "Aynı Wi‑Fi'da 2–6 kişi bir dosyayı birlikte çözer: soruları oylayın, çelişkiyi kanıtla yakalayın, faili gizli oyla seçin."
+    en: "2–6 players on the same Wi‑Fi crack a case together: vote on questions, catch lies with evidence, name the culprit in a secret vote."
+  status: { tr: "Google Play'de · App Store yakında", en: "On Google Play · App Store coming soon" }
+  chips:
+    - { tr: "Polisiye", en: "Detective" }
+    - { tr: "2–6 oyuncu", en: "2–6 players" }
+    - { tr: "Reklamsız", en: "No ads" }
+  color: "#5b8cff"
+  glow: "rgba(91, 140, 255, .3)"
+  theme: { glow: "rgba(60, 140, 255, .28)", button_text: "#1c1206" }
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(70, 150, 255, .32), transparent 75%), #0a1226"
+  icon: /assets/img/dedektifbros-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.dedektifbros
+  testflight: https://testflight.apple.com/join/StEhQSc7
+  beta: 3
+  logo: { tr: /assets/img/dedektifbros-logo.webp, en: /assets/img/dedektifbros-logo.webp }
+
+- slug: kafamatik
+  name: { tr: "Kafamatik", en: "Kafamatik" }
+  tagline: { tr: "Birbirinden farklı zekâ oyunları, tek uygulama", en: "All kinds of brain games, one app" }
+  summary:
+    tr: "Kibritleri taşı, vezirleri barıştır, mahallenin gizemini çöz, gizli kelimeleri bul, boruları döndür, adaları köprüle, kasanın şifresini bul; lambalar, mıknatıslar, farklar, gölgeler ve daha fazlası. Her gün yeni bir bulmaca, Türkçe ve İngilizce."
+    en: "Move matchsticks, make peace among the queens, solve the neighbourhood mystery, find hidden words, turn the pipes, bridge the islands, crack the safe; plus lamps, magnets, differences, shadows and more. A new puzzle every day, in English and Turkish."
+  status: { tr: "Google Play'de · App Store yakında", en: "On Google Play · App Store coming soon" }
+  chips:
+    - { tr: "Bulmaca", en: "Puzzle" }
+    - { tr: "Çok oyunlu", en: "Many games" }
+    - { tr: "13+ yaş", en: "Ages 13+" }
+    - { tr: "Reklamsız", en: "No ads" }
+  color: "#ff7ec4"
+  glow: "rgba(255, 126, 196, .3)"
+  theme: { glow: "rgba(60, 140, 255, .28)", button_text: "#1c1206" }
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(40, 120, 230, .38), transparent 75%), #081f4b"
+  icon: /assets/img/kafamatik-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.kafamatik
+  testflight: https://testflight.apple.com/join/X72RPvKQ
+  beta: 2
+  logo: { tr: /assets/img/kafamatik-logo.webp, en: /assets/img/kafamatik-logo.webp }
+
+- slug: linestank
+  name: { tr: "LineStank", en: "LineStank" }
+  tagline: { tr: "Birleştir, geliştir, hattı savun", en: "Merge, evolve, hold the line" }
+  summary:
+    tr: "Yolun kenarına tank kur, aynı tankları birleştirip saldırı ya da savunma koluna evrimleştir, iki kıvrımlı rotadan gelen düşmanları üsse ulaşmadan durdur. 4 dünya, 32 bölüm."
+    en: "Place tanks beside the road, merge identical ones and evolve them into attack or defense forms, and stop enemies on two winding routes before they reach your base. 4 worlds, 32 stages."
+  status: { tr: "Google Play'de", en: "On Google Play" }
+  chips:
+    - { tr: "Kule savunma", en: "Tower defense" }
+    - { tr: "Birleştirme", en: "Merge" }
+    - { tr: "Reklamsız", en: "No ads" }
+  color: "#9be86a"
+  glow: "rgba(155, 232, 106, .3)"
+  theme: { glow: "rgba(101, 220, 249, .28)", button_text: "#1c1206" }
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(56, 100, 190, .40), transparent 75%), #091026"
+  icon: /assets/img/linestank-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.linestank
+  testflight: https://testflight.apple.com/join/Uq4zgg1J
+  beta: 6
+  logo: { tr: /assets/img/linestank-logo.webp, en: /assets/img/linestank-logo.webp }
+
+- slug: robogallery
+  name: { tr: "Müze Atölyesi: Fosil & Robot", en: "Museum Workshop: Dino & Robot" }
+  nav_name: { tr: "Müze Atölyesi", en: "Museum Workshop" }
+  tagline: { tr: "İki müze, tek atölye", en: "Two museums, one workshop" }
+  summary:
+    tr: "Fosil kayalarından 102 dinozor iskeleti birleştir, hurdalardan 55 robot üret ve iki müzeni ayrı ayrı büyüt. Reklam yok, internet gerekmez."
+    en: "Assemble 102 dinosaur skeletons from fossil rocks, build 55 robots from scrap and grow two museums side by side. No ads, no internet needed."
+  status: { tr: "Google Play'de", en: "On Google Play" }
+  chips:
+    - { tr: "Simülasyon", en: "Simulation" }
+    - { tr: "Koleksiyon", en: "Collection" }
+    - { tr: "102 dinozor · 55 robot", en: "102 dinos · 55 robots" }
+  color: "#ffc21a"
+  glow: "rgba(255, 194, 26, .3)"
+  theme: { glow: "rgba(60, 170, 255, .28)", button_text: "#1c1206" }
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(255, 170, 40, .30), transparent 75%), #0a1426"
+  icon: /assets/img/robogallery-icon.png
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.robogallery
+  testflight: https://testflight.apple.com/join/FzdX67Gr
+  beta: 5
+  logo: { tr: /assets/img/robogallery-logo.webp, en: /assets/img/robogallery-logo.webp }
+
+- slug: mahallepatronu
+  name: { tr: "Mahalle Patronu", en: "Neighboss" }
+  tagline: { tr: "Tezgâhtan şehir zincirine", en: "From market stall to city chain" }
+  summary:
+    tr: "Seyyar tezgâhla başla, dükkân aç, şube kur, mahallenin patronu ol. 20'den fazla meslek, 40 şehir; ortak hal piyasası, ihale ve sohbet."
+    en: "Start with a market stall, open shops, add branches and become the boss of the neighbourhood. 20+ trades, 40 cities; a shared market, tenders and chat."
+  status: { tr: "Google Play'de · App Store yakında", en: "On Google Play · App Store coming soon" }
+  chips:
+    - { tr: "Simülasyon", en: "Simulation" }
+    - { tr: "Ekonomi", en: "Economy" }
+    - { tr: "Online", en: "Online" }
+  color: "#ff5a5f"
+  glow: "rgba(255, 90, 95, .3)"
+  theme: { glow: "rgba(226, 174, 74, .26)", button_text: "#1c1206" }
+  card_bg: "radial-gradient(60% 70% at 50% 45%, rgba(226, 120, 60, .38), transparent 75%), #2a0a0e"
+  icon: /assets/img/mahallepatronu-icon.png
+  logo: { tr: /assets/img/mahallepatronu-logo-tr.webp, en: /assets/img/mahallepatronu-logo-en.webp }
+  testflight: https://testflight.apple.com/join/9nTwMHXt
+  web: https://mahallepatronu.vercel.app/   # tarayıcıda oynanır (paylaşım sayfası /mahalle/)
+  google_play: https://play.google.com/store/apps/details?id=com.mirogames.mahallepatronu
+  beta: 0
+
+- slug: apartman-simulatoru
+  name: { tr: "Apartman Simülatörü: Komşular", en: "Apartment Simulator: Neighbors" }
+  nav_name: { tr: "Apartman Simülatörü", en: "Apartment Simulator" }
+  tagline: { tr: "Komşuların derdi, senin kararın", en: "Your neighbors' problems, your call" }
+  summary:
+    tr: "Bir İstanbul apartmanının yöneticisi ol: komşuların dertlerini kart kaydırarak çöz, iyi yönettikçe yan apartmanlar seni yönetici seçsin, ofisini büyüt."
+    en: "Become the manager of an Istanbul apartment building: swipe to solve your neighbors' problems, win over the buildings next door, and grow your office."
+  status: { tr: "Yakında", en: "Coming soon" }
+  chips:
+    - { tr: "Kart kaydırma", en: "Swipe cards" }
+    - { tr: "Yönetim", en: "Management" }
+    - { tr: "Çevrimdışı", en: "Offline" }
+  color: "#e0714f"
+  glow: "rgba(224, 113, 79, .3)"
+  theme: { glow: "rgba(120, 110, 200, .26)", button_text: "#1c1206" }
+  card_bg: "linear-gradient(180deg, rgba(16, 20, 29, 0), rgba(16, 20, 29, .35)), url(/assets/img/apartman-simulatoru-deniz.webp) center / cover, #1e284f"
+  icon: /assets/img/apartman-simulatoru-icon.png
+  logo: { tr: /assets/img/apartman-simulatoru-logo-tr.webp, en: /assets/img/apartman-simulatoru-logo-en.webp }
+  testflight: https://testflight.apple.com/join/Vnvee9u5
+  play_test: com.mirogames.apartmansimulator
+  beta: 2.5   # iOS'ta Kafamatik (2) ile Dedektif (3) arası; Android test sütununda Mahalle'den sonra

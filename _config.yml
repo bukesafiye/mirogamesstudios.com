@@ -1,0 +1,16 @@
+url: https://mirogamesstudios.com
+title: MiroGames
+description: Games by MiroGames
+theme: jekyll-theme-minimal
+# .well-known: iOS Universal Link (apple-app-site-association) ve Android App Link (assetlinks.json) doğrulaması
+include:
+  - .well-known
+exclude:
+  - CLAUDE.md
+  - README.md
+# Google AdSense. Ads appear only where _includes/ad.html is placed, and only
+# once `slot` holds the ad unit's data-ad-slot number (AdSense > Ads > By ad unit).
+# While it is empty, a local build (jekyll build) shows a dashed placeholder instead.
+adsense:
+  client: ca-pub-1648548945212282
+  slot: "8620323986"
