@@ -14,7 +14,7 @@ Oyuncuların bize en çok yazdığı soruları burada topladık. Bir oyuna özel
 
 ## Oyunlarda reklam var mı?
 
-Oyunlarımızın çoğunda hiç reklam yok. Tek istisna Mahalle Patronu: Android sürümünde, yalnızca sen bir ödül için "Reklam izle"ye dokunduğunda açılan isteğe bağlı reklamlar olabilir; iPhone ve iPad sürümünde reklam yok. Bu web sitesinde ise Google AdSense reklamları gösterilir; ayrıntılar [site gizlilik politikasında](/gizlilik/).
+Oyunlarımızın çoğunda hiç reklam yok. Mahalle Patronu, Kafamatik, LineStank ve Apartman Simülatörü'nde isteğe bağlı ödüllü reklamlar var: yalnızca sen bir ödül için "Reklam izle"ye dokunduğunda açılırlar, oyunun ortasında kendiliğinden reklam çıkmaz. Bu reklamlar Kafamatik, LineStank ve Apartman Simülatörü'nün yalnızca Android sürümünde; Mahalle Patronu'nda iPhone ve iPad'de de bulunur. Bu web sitesinde ise Google AdSense reklamları gösterilir; ayrıntılar [site gizlilik politikasında](/gizlilik/).
 
 ## İnternet gerekiyor mu?
 
@@ -69,7 +69,7 @@ These are the questions players send us most often. For questions about a specif
 
 ## Do the games have ads?
 
-Most of our games have no ads at all. The one exception is Neighboss: its Android version may show optional ads that only open when you tap "Watch ad" for a reward; the iPhone and iPad version has no ads. This website shows Google AdSense ads; details are in the [site privacy policy](/gizlilik/).
+Most of our games have no ads at all. Neighboss, Kafamatik, LineStank and Apartment Simulator have optional rewarded ads: they only open when you tap "Watch an ad" for a reward, and nothing interrupts your game. In Kafamatik, LineStank and Apartment Simulator these ads are only in the Android version; Neighboss has them on iPhone and iPad too. This website shows Google AdSense ads; details are in the [site privacy policy](/gizlilik/).
 
 ## Do I need the internet?
 

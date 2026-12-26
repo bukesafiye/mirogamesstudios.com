@@ -9,7 +9,7 @@ back_en: Home
 <div class="tr" markdown="1">
 # Geliştiriciler
 
-MiroGames, oyun tutkusunu paylaşan üç kişilik küçük ve bağımsız bir ekip. Sıcak, el yapımı hissi veren ve her oynayışta "bir tur daha" dedirten oyunlar yapıyoruz. Oyunlarımızın çoğunda reklam ve hesap yok, internet gerekmez. Çevrimiçi oynanan Mahalle Patronu bunun istisnası: misafir hesapla çalışır ve Android sürümünde isteğe bağlı ödüllü reklamlar olabilir.
+MiroGames, oyun tutkusunu paylaşan üç kişilik küçük ve bağımsız bir ekip. Sıcak, el yapımı hissi veren ve her oynayışta "bir tur daha" dedirten oyunlar yapıyoruz. Oyunlarımızın çoğunda reklam ve hesap yok, internet gerekmez. Bazı oyunlarımızda yalnızca sen istersen açılan ödüllü reklamlar ve isteğe bağlı satın almalar var; çevrimiçi oynanan Mahalle Patronu ayrıca misafir hesapla çalışır.
 
 Google Play'de geliştirici adımız **MiroGamesStudio**.
 </div>
@@ -17,7 +17,7 @@ Google Play'de geliştirici adımız **MiroGamesStudio**.
 <div class="en" markdown="1">
 # Developers
 
-MiroGames is a small independent team of three who share a passion for games. We make warm, hand-crafted games that keep you saying "one more round". Most of our games have no ads and no accounts, and they don't need the internet. The online game Neighboss is the exception: it uses a guest account, and its Android version may show optional rewarded ads.
+MiroGames is a small independent team of three who share a passion for games. We make warm, hand-crafted games that keep you saying "one more round". Most of our games have no ads and no accounts, and they don't need the internet. Some games have rewarded ads that open only when you ask for them, and optional purchases; the online game Neighboss also uses a guest account.
 
 Our developer name on Google Play is **MiroGamesStudio**.
 </div>
